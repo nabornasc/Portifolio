@@ -385,3 +385,39 @@ section.content-intro{
         0 0 2.5rem rgba(20,184,166,0.7),
         0 1.25rem 3rem rgba(4,30,30,0.4);
 }
+
+/* ====================================================== */
+/* Projeto 04 - Navegador Web Simplificado (azul do próprio app) */
+
+.botao-projeto--navegador{
+    border-color: rgba(147,197,253,0.8);
+    background:
+        linear-gradient(115deg,
+            rgba(8,20,48,0.95),
+            rgba(30,58,138,0.66)),
+            url("../img/navegador/arvore.webp") center/cover no-repeat;
+    box-shadow:
+        0 0 0 1px rgba(191,219,254,0.16) inset,
+        0 0 1.5rem rgba(52,101,164,0.38),
+        0 1rem 2.5rem rgba(8,20,48,0.3);
+}
+
+.botao-projeto--navegador .botao-projeto__eyebrow{
+    color: #bfdbfe;
+}
+
+.botao-projeto--navegador .botao-projeto__texto{
+    text-shadow: 0 0 1rem rgba(96,165,250,0.85);
+}
+
+.botao-projeto--navegador .botao-projeto__descricao{
+    color: #eff6ff;
+}
+
+.botao-projeto--navegador:hover{
+    border-color: #bfdbfe;
+    box-shadow:
+        0 0 0 1px rgba(191,219,254,0.4) inset,
+        0 0 2.5rem rgba(52,101,164,0.7),
+        0 1.25rem 3rem rgba(8,20,48,0.4);
+}

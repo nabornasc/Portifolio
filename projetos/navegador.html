@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Navegador Web Simplificado: projeto final de Estrutura de Dados em Rust, com pilhas para voltar e avançar, lista encadeada para o histórico e árvore binária de busca para os favoritos."
+    />
+    <title>Navegador Web Simplificado · Portfólio Nabor N Silva</title>
+    <link rel="shortcut icon" href="../img/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="navegador/css/style.css" />
+    <script>
+      // Aplica o tema salvo no portfólio antes da página aparecer (evita piscar).
+      if (localStorage.getItem("tema") === "escuro") {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+  </head>
+  <body>
+    <a class="voltar" href="../index.html"
+      ><span aria-hidden="true">←</span> Voltar ao portfólio</a
+    >
+
+    <header class="hero">
+      <p class="eyebrow">Projeto 04 · Rust · Estrutura de Dados · concluído</p>
+      <h1>Navegador Web Simplificado</h1>
+      <p class="lead">
+        Projeto final da disciplina de Estrutura de Dados do curso de Sistemas
+        de Informação da UFR. Um navegador simulado em que cada botão usa uma
+        estrutura de dados: voltar e avançar com pilhas, o histórico com uma
+        lista encadeada e os favoritos com uma árvore binária de busca. A
+        janela desenha as estruturas enquanto você navega.
+      </p>
+
+      <div class="acoes">
+        <a class="botao primario" href="https://github.com/nabornasc/navegador-rs">
+          Ver código em Rust <span aria-hidden="true">→</span>
+        </a>
+        <a class="botao secundario" href="https://github.com/NaborNasc/navegador-estrutura-dados">
+          Versão original em C <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="demo-acesso">
+        Aplicativo de computador: para usar, clone o repositório e rode
+        <code>cargo run --bin nav_grafico</code> (janela) ou
+        <code>cargo run --bin nav_terminal</code> (menu de texto).
+      </p>
+    </header>
+
+    <main>
+      <section aria-labelledby="titulo-telas">
+        <h2 id="titulo-telas">Telas</h2>
+        <div class="galeria">
+          <figure class="galeria__larga">
+            <img
+              src="../img/navegador/pilhas.webp"
+              alt="Janela do navegador com a pilha Voltar com três páginas, a página atual stackoverflow.com e a pilha Avançar com youtube.com. Na lateral, os favoritos em ordem alfabética e o histórico numerado."
+              width="1102"
+              height="732"
+              loading="lazy"
+            />
+            <figcaption>Aba Pilhas: ao voltar, a página atual passa para a pilha Avançar. Na lateral, favoritos (árvore) e histórico (lista).</figcaption>
+          </figure>
+          <figure class="galeria__larga">
+            <img
+              src="../img/navegador/arvore.webp"
+              alt="Aba Árvore desenhando os sete favoritos numa árvore binária de busca, com Moodle UFR na raiz, Github e Upwork no segundo nível e Beecrowd, Kaggle, Stack Overflow e YouTube nas folhas."
+              width="1102"
+              height="732"
+              loading="lazy"
+            />
+            <figcaption>Aba Árvore: os favoritos desenhados como árvore binária de busca, ordenada pelo título.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="titulo-problema">
+        <h2 id="titulo-problema">A ideia</h2>
+        <p>
+          Pilha, lista e árvore costumam ser ensinadas com números soltos. Aqui
+          elas ganham um papel que todo mundo conhece: o botão voltar é uma
+          pilha porque leva à página vista por último, o histórico é uma lista
+          porque guarda tudo na ordem, e os favoritos ficam numa árvore porque
+          precisam sair em ordem alfabética e ser achados rápido.
+        </p>
+      </section>
+
+      <section aria-labelledby="titulo-funcionalidades">
+        <h2 id="titulo-funcionalidades">O que o projeto faz</h2>
+        <ul class="cartoes">
+          <li>
+            <strong>Pilhas Voltar e Avançar</strong>
+            <span
+              >O último que entra é o primeiro que sai. Visitar uma página nova
+              esvazia o Avançar, como em qualquer navegador.</span
+            >
+          </li>
+          <li>
+            <strong>Histórico em lista encadeada</strong>
+            <span
+              >Todas as visitas em ordem, numeradas, com busca por trecho do
+              endereço e opção de limpar.</span
+            >
+          </li>
+          <li>
+            <strong>Favoritos em árvore binária</strong>
+            <span
+              >Ordenados pelo título, sem repetidos, com busca e remoção nos
+              três casos: folha, um filho e dois filhos.</span
+            >
+          </li>
+          <li>
+            <strong>Desenho das estruturas</strong>
+            <span
+              >A janela mostra as pilhas e a árvore em tempo real, para ver o
+              que cada clique muda por dentro.</span
+            >
+          </li>
+          <li>
+            <strong>Duas interfaces</strong>
+            <span
+              >Janela gráfica e menu de terminal usam o mesmo núcleo, que só
+              guarda e devolve dados.</span
+            >
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="titulo-stack">
+        <h2 id="titulo-stack">Como foi construído</h2>
+        <ul class="tags" aria-label="Tecnologias">
+          <li>Rust</li>
+          <li>egui / eframe</li>
+          <li>Cargo</li>
+          <li>C (versão original)</li>
+          <li>raylib + raygui (versão original)</li>
+          <li>CMake (versão original)</li>
+        </ul>
+        <p>
+          A versão entregue na disciplina foi escrita em C com raylib, em
+          dupla. Depois portei o projeto para Rust para comparar as duas
+          linguagens. As estruturas são módulos puros (<code>pilha</code>,
+          <code>lista</code>, <code>abb</code>), o módulo
+          <code>navegador</code> junta as três, e as duas interfaces ficam por
+          cima.
+        </p>
+      </section>
+
+      <section aria-labelledby="titulo-qualidade">
+        <h2 id="titulo-qualidade">Qualidade</h2>
+        <ul class="numeros">
+          <li><strong>15</strong><span>testes automatizados: pilha, lista, árvore e o roteiro completo do navegador</span></li>
+          <li><strong>200 mil</strong><span>nós numa lista de teste sem estourar a memória ao liberar</span></li>
+          <li><strong>0</strong><span>avisos do clippy, o verificador de código do Rust</span></li>
+        </ul>
+        <ul class="lista">
+          <li>Sem <code>malloc</code> e <code>free</code>: cada nó é um <code>Option&lt;Box&lt;No&gt;&gt;</code> e a memória é liberada quando o dono sai de escopo.</li>
+          <li>Um ponteiro pendurado que era possível na interface em C vira erro de compilação em Rust.</li>
+          <li>A lista não tem ponteiro para o fim, porque em Rust seguro um nó não pode ter dois donos. Inserir no fim percorre a lista.</li>
+          <li>Limites de texto contam caracteres, não bytes, então um acento nunca é cortado ao meio.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="titulo-proximos">
+        <h2 id="titulo-proximos">Equipe</h2>
+        <p>
+          Versão original em C: Nabor do Nascimento da Silva e Mario Andre
+          Silva Gomes. Porte para Rust: Nabor do Nascimento da Silva.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <a class="voltar" href="../index.html"
+        ><span aria-hidden="true">←</span> Voltar ao portfólio</a
+      >
+    </footer>
+  </body>
+</html>

@@ -20,6 +20,11 @@ apresentados nele:
   Next.js, PostgreSQL e Prisma; a demo roda no
   [GitHub Pages](https://nabornasc.github.io/calculadora-de-ester/) e o código
   fica em [nabornasc/calculadora-de-ester](https://github.com/nabornasc/calculadora-de-ester).
+- **Navegador Web Simplificado** *(projeto 04)* — projeto final de Estrutura de
+  Dados: voltar e avançar com pilhas, histórico em lista encadeada e favoritos
+  numa árvore binária de busca, com uma janela que desenha as estruturas. Feito
+  em C com raylib e portado para Rust com egui; o código fica em
+  [nabornasc/navegador-rs](https://github.com/nabornasc/navegador-rs).
 
 O objetivo é construir uma experiência simples, visual e funcional para
 apresentar meus estudos em desenvolvimento web, registrando não apenas o
@@ -27,7 +32,7 @@ resultado final, mas também o processo por trás de cada etapa.
 
 ## Visão geral
 
-O projeto possui quatro experiências principais:
+O projeto possui cinco experiências principais:
 
 1. **Página inicial do portfólio** — uma apresentação pessoal com slideshow,
    alternância entre tema claro e escuro, o projeto em destaque e, logo abaixo,
@@ -42,11 +47,15 @@ O projeto possui quatro experiências principais:
    telas, a stack e a situação do projeto. O sistema completo usa banco de
    dados, mas o simulador também foi exportado como site estático: o botão
    **Abrir o simulador** leva à versão que roda no GitHub Pages.
+5. **Página-vitrine do Navegador Web Simplificado** — apresenta as telas, as
+   estruturas de dados, a stack e os testes. É um aplicativo de computador,
+   então a página leva ao código em Rust e à versão original em C.
 
 Na página inicial, cada projeto tem um cartão interativo com a imagem do próprio
 projeto como fundo, efeito de vidro e neon. O Arandu Gestão usa o cartão grande, em
 roxo; a calculadora usa a versão compacta, em ciano, logo abaixo, e a
-Calculadora de ésteres usa a mesma versão compacta em verde-água, com descrição.
+Calculadora de ésteres usa a mesma versão compacta em verde-água, com descrição,
+e o Navegador Web Simplificado usa a versão compacta em azul.
 
 ## Resultado atual
 
@@ -176,11 +185,14 @@ Portifolio/
 ├── projetos/
 │   ├── arandue.html                   # Página-vitrine do Arandu Gestão
 │   ├── calculadora.html               # Página da calculadora
-│   └── calculadora-de-ester.html      # Página-vitrine da Calculadora de ésteres
+│   ├── calculadora-de-ester.html      # Página-vitrine da Calculadora de ésteres
+│   └── navegador.html                 # Página-vitrine do Navegador Web Simplificado
 ├── projetos/arandue/css/style.css     # Estilos da vitrine (tema claro/escuro)
 ├── img/arandue/                       # Capturas de tela do Arandu Gestão
 ├── projetos/calculadora-de-ester/css/style.css  # Estilos da vitrine (verde-água)
 ├── img/calculadora-de-ester/          # Capturas de tela da Calculadora de ésteres
+├── projetos/navegador/css/style.css   # Estilos da vitrine (azul)
+├── img/navegador/                     # Capturas de tela do Navegador Web Simplificado
 ├── projetos/calculadora/
 │   ├── css/style.css                  # Estilos da calculadora
 │   ├── js/operacoes.js                # Operações matemáticas
@@ -252,7 +264,8 @@ licença MIT. Consulte o arquivo [LICENSE](LICENSE).
 
 Ficam fora da MIT, com todos os direitos reservados: a foto pessoal, as
 capturas de tela do Arandu Gestão em `img/arandue/`, as capturas da
-Calculadora de ésteres em `img/calculadora-de-ester/` e os textos do portfólio.
+Calculadora de ésteres em `img/calculadora-de-ester/`, as capturas do
+Navegador Web Simplificado em `img/navegador/` e os textos do portfólio.
 Os ícones de sol e lua vêm do [SVG Repo](https://www.svgrepo.com), cada um com
 a licença indicada na página de origem.
 
