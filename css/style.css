@@ -421,3 +421,39 @@ section.content-intro{
         0 0 2.5rem rgba(52,101,164,0.7),
         0 1.25rem 3rem rgba(8,20,48,0.4);
 }
+
+/* ====================================================== */
+/* Projeto 05 - motorGrafico (âmbar dos gráficos do projeto) */
+
+.botao-projeto--motor{
+    border-color: rgba(252,211,77,0.8);
+    background:
+        linear-gradient(115deg,
+            rgba(28,18,8,0.95),
+            rgba(146,64,14,0.66)),
+            url("../img/motor/ganho.webp") center/cover no-repeat;
+    box-shadow:
+        0 0 0 1px rgba(253,230,138,0.16) inset,
+        0 0 1.5rem rgba(217,119,6,0.38),
+        0 1rem 2.5rem rgba(28,18,8,0.3);
+}
+
+.botao-projeto--motor .botao-projeto__eyebrow{
+    color: #fde68a;
+}
+
+.botao-projeto--motor .botao-projeto__texto{
+    text-shadow: 0 0 1rem rgba(251,191,36,0.85);
+}
+
+.botao-projeto--motor .botao-projeto__descricao{
+    color: #fffbeb;
+}
+
+.botao-projeto--motor:hover{
+    border-color: #fde68a;
+    box-shadow:
+        0 0 0 1px rgba(253,230,138,0.4) inset,
+        0 0 2.5rem rgba(217,119,6,0.7),
+        0 1.25rem 3rem rgba(28,18,8,0.4);
+}

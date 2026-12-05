@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="motorGrafico: estudo em C17 do método de paralelismo para motores de jogo. 8 casos medidos, um mini motor com job system e grafo de tarefas, e uma comparação com o 0 A.D."
+    />
+    <title>motorGrafico · Portfólio Nabor N Silva</title>
+    <link rel="shortcut icon" href="../img/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="motor/css/style.css" />
+    <script>
+      // Aplica o tema salvo no portfólio antes da página aparecer (evita piscar).
+      if (localStorage.getItem("tema") === "escuro") {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+  </head>
+  <body>
+    <a class="voltar" href="../index.html"
+      ><span aria-hidden="true">←</span> Voltar ao portfólio</a
+    >
+
+    <header class="hero">
+      <p class="eyebrow">Projeto 05 · C17 · Paralelismo · em andamento</p>
+      <h1>motorGrafico</h1>
+      <p class="lead">
+        Estudo prático, em C com pthreads, de um método para quebrar a cadeia
+        sequencial de um frame de jogo (16,6 ms a 60 FPS) sem perder
+        estabilidade nem determinismo. São 8 casos de estudo medidos, um mini
+        motor que junta as técnicas e uma comparação com um jogo real, o
+        0 A.D., medido com e sem gráficos.
+      </p>
+
+      <div class="acoes">
+        <span class="botao desativado" aria-disabled="true">Código privado</span>
+      </div>
+      <p class="demo-acesso">
+        O repositório é privado. Os números desta página vêm das medições de
+        5 de dezembro de 2026, num notebook com Core i3-1005G1 (2 núcleos
+        físicos, 4 lógicos).
+      </p>
+    </header>
+
+    <main>
+      <section aria-labelledby="titulo-resultados">
+        <h2 id="titulo-resultados">Resultados</h2>
+        <div class="galeria">
+          <figure class="galeria__larga">
+            <img
+              src="../img/motor/ganho.webp"
+              alt="Gráfico de barras: com 2 executores a simulação fica de 1,72 a 1,82 vezes mais rápida e com 4 executores de 2,07 a 2,38 vezes, de 10 mil a 200 mil entidades, acima do teto de Amdahl de 1,66. Ao lado, com 200 mil entidades, os prazos de 60 Hz perdidos caem de 300 com 1 executor para 235 com 2 e 12 com 4."
+              width="1102"
+              height="732"
+              loading="lazy"
+            />
+            <figcaption>Mini motor: ganho de 2,2× com 4 executores e, com 200 mil entidades, 12 prazos de 60 Hz perdidos em 300 frames, contra 300 com 1 executor.</figcaption>
+          </figure>
+          <figure class="galeria__larga">
+            <img
+              src="../img/motor/jogo.webp"
+              alt="Gráfico de barras do FPS médio do 0 A.D. com gráficos em cada trecho de 10 minutos da partida: 50,4, 46,7, 41,4, 34,7, 40,0 e 42,5, todos abaixo da linha de 60 FPS."
+              width="1102"
+              height="732"
+              loading="lazy"
+            />
+            <figcaption>0 A.D. com gráficos: 42,6 FPS de média e nenhum trecho chega a 60 FPS, porque a simulação inteira roda numa thread só.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="titulo-problema">
+        <h2 id="titulo-problema">A ideia</h2>
+        <p>
+          Num jogo, simulação, IA, animação e render costumam rodar um depois
+          do outro na mesma thread. Somar núcleos não ajuda enquanto essa
+          cadeia continua sequencial. O projeto parte do meu guia de estudo
+          <em>Método de Paralelismo para Motores de Jogo</em> e prova cada
+          passo com um programa medível: primeiro cada técnica isolada, depois
+          todas juntas num motor, e por fim a comparação com um jogo de verdade.
+        </p>
+      </section>
+
+      <section aria-labelledby="titulo-funcionalidades">
+        <h2 id="titulo-funcionalidades">O que o projeto faz</h2>
+        <ul class="cartoes">
+          <li>
+            <strong>8 casos de estudo</strong>
+            <span
+              >Pipeline simulação ∥ render, lei de Amdahl, posse de dados,
+              command buffers, work stealing, layout de memória, topologia da
+              CPU e determinismo, cada um com números.</span
+            >
+          </li>
+          <li>
+            <strong>Mini motor</strong>
+            <span
+              >ECS em SoA, job system com work stealing, grafo de tarefas por
+              máscaras de acesso, comandos por chunk com junção em ordem fixa e
+              profiler com média, p99 e máximo.</span
+            >
+          </li>
+          <li>
+            <strong>Determinismo</strong>
+            <span
+              >O hash do mundo é o mesmo com 1, 2 e 4 executores: o
+              paralelismo não muda o resultado da simulação.</span
+            >
+          </li>
+          <li>
+            <strong>Baseline do 0 A.D.</strong>
+            <span
+              >Replay fixo de uma partida entre 4 IAs, medido sem gráficos
+              (profiler do jogo e CPU por thread) e com gráficos (MangoHud em
+              Vulkan, frame a frame).</span
+            >
+          </li>
+          <li>
+            <strong>Medição reproduzível</strong>
+            <span
+              >Scripts gravam o ambiente de cada execução, repetem as medições
+              e usam a mediana. Um único comando refaz a rodada em outro PC.</span
+            >
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="titulo-stack">
+        <h2 id="titulo-stack">Como foi construído</h2>
+        <ul class="tags" aria-label="Tecnologias">
+          <li>C17</li>
+          <li>pthreads</li>
+          <li>CMake + Ninja</li>
+          <li>ThreadSanitizer</li>
+          <li>CLion</li>
+          <li>Bash + shellcheck</li>
+          <li>Python</li>
+          <li>MangoHud + Vulkan</li>
+          <li>0 A.D. 0.28</li>
+        </ul>
+        <p>
+          Cada caso é um executável que imprime suas próprias medições. O motor
+          é uma biblioteca com testes, e os scripts de medição rodam tudo em
+          sequência, com Release e ThreadSanitizer, guardando os logs de cada
+          execução.
+        </p>
+      </section>
+
+      <section aria-labelledby="titulo-qualidade">
+        <h2 id="titulo-qualidade">Números</h2>
+        <ul class="numeros">
+          <li><strong>2,2×</strong><span>simulação mais rápida com 4 executores do que com 1, com 100 mil e 200 mil entidades</span></li>
+          <li><strong>−49%</strong><span>no p99 da simulação com 200 mil entidades, de 33,0 para 16,9 ms</span></li>
+          <li><strong>96%</strong><span>de um núcleo usados pela thread principal do 0 A.D.; as auxiliares ficam em cerca de 1%</span></li>
+        </ul>
+        <ul class="lista">
+          <li>Com 2 executores o ganho ficou entre 1,72× e 1,82×, acima dos 1,66× que a lei de Amdahl previa pela fração serial medida.</li>
+          <li>O handoff por mailbox entre simulação e render cortou a latência de 33,3 para 20,3 ms (−39%).</li>
+          <li>Work stealing levou o equilíbrio entre threads de 59,7% para 99,6% numa carga ruim.</li>
+          <li>Os 6 testes do motor passam em Release e com ThreadSanitizer, sem nenhuma corrida de dados.</li>
+          <li>Uma travada de até 40 s na medição do jogo foi rastreada até a pausa do 0 A.D. quando a janela perde o foco, e corrigida no script.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="titulo-limites">
+        <h2 id="titulo-limites">Limites</h2>
+        <p>
+          O motor usa carga sintética de CPU e ainda não roda o 0 A.D.: as
+          duas comparações mostram o mesmo problema por lados diferentes, mas
+          não medem o mesmo trabalho. Tudo foi medido em 2 núcleos físicos. O
+          próximo passo é portar uma parte do jogo, como o movimento das
+          unidades, para o job system.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <a class="voltar" href="../index.html"
+        ><span aria-hidden="true">←</span> Voltar ao portfólio</a
+      >
+    </footer>
+  </body>
+</html>

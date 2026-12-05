@@ -25,6 +25,11 @@ apresentados nele:
   numa árvore binária de busca, com uma janela que desenha as estruturas. Feito
   em C com raylib e portado para Rust com egui; o código fica em
   [nabornasc/navegador-rs](https://github.com/nabornasc/navegador-rs).
+- **motorGrafico** *(projeto 05, em andamento)* — estudo em C17 com pthreads de
+  um método para paralelizar o frame de um jogo sem perder estabilidade nem
+  determinismo: 8 casos de estudo medidos, um mini motor (ECS, job system com
+  work stealing, grafo de tarefas) que fica 2,2× mais rápido com 4 executores,
+  e a comparação com o 0 A.D., medido com e sem gráficos. O código é privado.
 
 O objetivo é construir uma experiência simples, visual e funcional para
 apresentar meus estudos em desenvolvimento web, registrando não apenas o
@@ -32,7 +37,7 @@ resultado final, mas também o processo por trás de cada etapa.
 
 ## Visão geral
 
-O projeto possui cinco experiências principais:
+O projeto possui seis experiências principais:
 
 1. **Página inicial do portfólio** — uma apresentação pessoal com slideshow,
    alternância entre tema claro e escuro, o projeto em destaque e, logo abaixo,
@@ -50,12 +55,16 @@ O projeto possui cinco experiências principais:
 5. **Página-vitrine do Navegador Web Simplificado** — apresenta as telas, as
    estruturas de dados, a stack e os testes. É um aplicativo de computador,
    então a página leva ao código em Rust e à versão original em C.
+6. **Página-vitrine do motorGrafico** — apresenta a ideia, os gráficos dos
+   resultados, a stack, os números e os limites. O código é privado, então a
+   página não tem link para ele.
 
 Na página inicial, cada projeto tem um cartão interativo com a imagem do próprio
 projeto como fundo, efeito de vidro e neon. O Arandu Gestão usa o cartão grande, em
 roxo; a calculadora usa a versão compacta, em ciano, logo abaixo, e a
 Calculadora de ésteres usa a mesma versão compacta em verde-água, com descrição,
-e o Navegador Web Simplificado usa a versão compacta em azul.
+e o Navegador Web Simplificado usa a versão compacta em azul, e o motorGrafico
+usa a versão compacta em âmbar.
 
 ## Resultado atual
 
@@ -186,13 +195,16 @@ Portifolio/
 │   ├── arandue.html                   # Página-vitrine do Arandu Gestão
 │   ├── calculadora.html               # Página da calculadora
 │   ├── calculadora-de-ester.html      # Página-vitrine da Calculadora de ésteres
-│   └── navegador.html                 # Página-vitrine do Navegador Web Simplificado
+│   ├── navegador.html                 # Página-vitrine do Navegador Web Simplificado
+│   └── motor.html                     # Página-vitrine do motorGrafico
 ├── projetos/arandue/css/style.css     # Estilos da vitrine (tema claro/escuro)
 ├── img/arandue/                       # Capturas de tela do Arandu Gestão
 ├── projetos/calculadora-de-ester/css/style.css  # Estilos da vitrine (verde-água)
 ├── img/calculadora-de-ester/          # Capturas de tela da Calculadora de ésteres
 ├── projetos/navegador/css/style.css   # Estilos da vitrine (azul)
 ├── img/navegador/                     # Capturas de tela do Navegador Web Simplificado
+├── projetos/motor/css/style.css       # Estilos da vitrine (âmbar)
+├── img/motor/                         # Gráficos dos resultados do motorGrafico
 ├── projetos/calculadora/
 │   ├── css/style.css                  # Estilos da calculadora
 │   ├── js/operacoes.js                # Operações matemáticas
