@@ -457,3 +457,39 @@ section.content-intro{
         0 0 2.5rem rgba(217,119,6,0.7),
         0 1.25rem 3rem rgba(28,18,8,0.4);
 }
+
+/* ====================================================== */
+/* Projeto 06 - Mods State of Decay 2 (verde-oliva) */
+
+.botao-projeto--sod2{
+    border-color: rgba(190,242,100,0.8);
+    background:
+        linear-gradient(115deg,
+            rgba(17,22,10,0.95),
+            rgba(54,83,20,0.66)),
+            url("https://staticdelivery.nexusmods.com/mods/2433/images/1827/1827-1796390812-2014983134.png") center/cover no-repeat;
+    box-shadow:
+        0 0 0 1px rgba(217,249,157,0.16) inset,
+        0 0 1.5rem rgba(101,163,13,0.38),
+        0 1rem 2.5rem rgba(17,22,10,0.3);
+}
+
+.botao-projeto--sod2 .botao-projeto__eyebrow{
+    color: #d9f99d;
+}
+
+.botao-projeto--sod2 .botao-projeto__texto{
+    text-shadow: 0 0 1rem rgba(163,230,53,0.85);
+}
+
+.botao-projeto--sod2 .botao-projeto__descricao{
+    color: #f7fee7;
+}
+
+.botao-projeto--sod2:hover{
+    border-color: #d9f99d;
+    box-shadow:
+        0 0 0 1px rgba(217,249,157,0.4) inset,
+        0 0 2.5rem rgba(101,163,13,0.7),
+        0 1.25rem 3rem rgba(17,22,10,0.4);
+}

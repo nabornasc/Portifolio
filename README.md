@@ -30,6 +30,14 @@ apresentados nele:
   determinismo: 8 casos de estudo medidos, um mini motor (ECS, job system com
   work stealing, grafo de tarefas) que fica 2,2× mais rápido com 4 executores,
   e a comparação com o 0 A.D., medido com e sem gráficos. O código é privado.
+- **Mods State of Decay 2** *(projeto 06)* — dois mods publicados no
+  [Nexus Mods](https://www.nexusmods.com/profile/nabornasc/mods):
+  [Backpack Plus v2](https://www.nexusmods.com/stateofdecay2/mods/1823)
+  (mochila de 16 espaços com o inventário em páginas) e
+  [Trunk Plus](https://www.nexusmods.com/stateofdecay2/mods/1827) (porta-malas
+  em dobro, reabastecimento e reparo 2× mais rápidos e contador de espaços).
+  Feitos com UAssetGUI, JPEXS FFDec (P-code) e repak a partir dos arquivos do
+  próprio jogo.
 
 O objetivo é construir uma experiência simples, visual e funcional para
 apresentar meus estudos em desenvolvimento web, registrando não apenas o
@@ -37,7 +45,7 @@ resultado final, mas também o processo por trás de cada etapa.
 
 ## Visão geral
 
-O projeto possui seis experiências principais:
+O projeto possui sete experiências principais:
 
 1. **Página inicial do portfólio** — uma apresentação pessoal com slideshow,
    alternância entre tema claro e escuro, o projeto em destaque e, logo abaixo,
@@ -58,13 +66,17 @@ O projeto possui seis experiências principais:
 6. **Página-vitrine do motorGrafico** — apresenta a ideia, os gráficos dos
    resultados, a stack, os números e os limites. O código é privado, então a
    página não tem link para ele.
+7. **Página-vitrine dos mods de State of Decay 2** — apresenta o Backpack Plus
+   v2 e o Trunk Plus, com as telas, as ferramentas, os números do Nexus Mods,
+   o retorno da comunidade e os limites, e leva às páginas dos mods.
 
 Na página inicial, cada projeto tem um cartão interativo com a imagem do próprio
 projeto como fundo, efeito de vidro e neon. O Arandu Gestão usa o cartão grande, em
 roxo; a calculadora usa a versão compacta, em ciano, logo abaixo, e a
 Calculadora de ésteres usa a mesma versão compacta em verde-água, com descrição,
-e o Navegador Web Simplificado usa a versão compacta em azul, e o motorGrafico
-usa a versão compacta em âmbar.
+e o Navegador Web Simplificado usa a versão compacta em azul, o motorGrafico
+usa a versão compacta em âmbar e os mods de State of Decay 2 usam a versão
+compacta em verde-oliva.
 
 ## Resultado atual
 
@@ -196,7 +208,8 @@ Portifolio/
 │   ├── calculadora.html               # Página da calculadora
 │   ├── calculadora-de-ester.html      # Página-vitrine da Calculadora de ésteres
 │   ├── navegador.html                 # Página-vitrine do Navegador Web Simplificado
-│   └── motor.html                     # Página-vitrine do motorGrafico
+│   ├── motor.html                     # Página-vitrine do motorGrafico
+│   └── sod2.html                      # Página-vitrine dos mods de State of Decay 2
 ├── projetos/arandue/css/style.css     # Estilos da vitrine (tema claro/escuro)
 ├── img/arandue/                       # Capturas de tela do Arandu Gestão
 ├── projetos/calculadora-de-ester/css/style.css  # Estilos da vitrine (verde-água)
@@ -205,6 +218,7 @@ Portifolio/
 ├── img/navegador/                     # Capturas de tela do Navegador Web Simplificado
 ├── projetos/motor/css/style.css       # Estilos da vitrine (âmbar)
 ├── img/motor/                         # Gráficos dos resultados do motorGrafico
+├── projetos/sod2/css/style.css        # Estilos da vitrine (verde-oliva); imagens servidas pelo Nexus Mods
 ├── projetos/calculadora/
 │   ├── css/style.css                  # Estilos da calculadora
 │   ├── js/operacoes.js                # Operações matemáticas

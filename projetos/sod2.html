@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Dois mods para State of Decay 2 publicados no Nexus Mods: Backpack Plus v2 (mochila de 16 espaços com inventário em páginas) e Trunk Plus (porta-malas em dobro, reabastecimento e reparo 2× mais rápidos e contador de espaços)."
+    />
+    <title>Mods State of Decay 2 · Portfólio Nabor N Silva</title>
+    <link rel="shortcut icon" href="../img/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="sod2/css/style.css" />
+    <script>
+      // Aplica o tema salvo no portfólio antes da página aparecer (evita piscar).
+      if (localStorage.getItem("tema") === "escuro") {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+  </head>
+  <body>
+    <a class="voltar" href="../index.html"
+      ><span aria-hidden="true">←</span> Voltar ao portfólio</a
+    >
+
+    <header class="hero">
+      <p class="eyebrow">Projeto 06 · Modding · Unreal Engine 4 · publicado</p>
+      <h1>Mods State of Decay 2</h1>
+      <p class="lead">
+        Dois mods de qualidade de vida para State of Decay 2, publicados no
+        Nexus Mods e instaláveis pelo Vortex. Os dois foram feitos a partir dos
+        arquivos do próprio jogo: editei os assets do Unreal Engine 4 e o
+        código da interface em Flash (Iggy), sem usar arquivos de outros mods.
+      </p>
+
+      <div class="acoes">
+        <a
+          class="botao primario"
+          href="https://www.nexusmods.com/stateofdecay2/mods/1823"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Backpack Plus v2 no Nexus <span aria-hidden="true">↗</span></a
+        >
+        <a
+          class="botao primario"
+          href="https://www.nexusmods.com/stateofdecay2/mods/1827"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Trunk Plus no Nexus <span aria-hidden="true">↗</span></a
+        >
+        <a
+          class="botao secundario"
+          href="https://www.nexusmods.com/profile/nabornasc/mods"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Meu perfil no Nexus Mods</a
+        >
+      </div>
+      <p class="demo-acesso">
+        Números do Nexus Mods em 6 de dezembro de 2026. As imagens são as dos
+        próprios mods, servidas pelo Nexus.
+      </p>
+    </header>
+
+    <main>
+      <section aria-labelledby="titulo-backpack">
+        <h2 id="titulo-backpack">Backpack Plus v2 · mochila de 16 espaços</h2>
+        <p>
+          A mochila grande passa de 8 para 16 espaços, e a tela do inventário
+          mostra a mochila em páginas de 8, com o cabeçalho
+          <strong>MOCHILA 1/2</strong>. Para trocar de página, basta descer da
+          última linha ou apertar para a direita na coluna da direita.
+        </p>
+        <div class="galeria">
+          <figure class="galeria__alta">
+            <img
+              src="https://staticdelivery.nexusmods.com/mods/2433/images/1823/1823-1796299384-1661803870.png"
+              alt="Tela de inventário do jogo em português com equipamento, bolsos e a mochila na página 1 de 2, com dois itens e o resto dos espaços vazios."
+              width="420"
+              height="1000"
+              loading="lazy"
+            />
+            <figcaption>Página 1 da mochila: MOCHILA 1/2.</figcaption>
+          </figure>
+          <figure class="galeria__alta">
+            <img
+              src="https://staticdelivery.nexusmods.com/mods/2433/images/1823/1823-1796299384-1019282354.png"
+              alt="A mesma tela de inventário com a mochila na página 2 de 2, mostrando mais 8 espaços."
+              width="420"
+              height="1000"
+              loading="lazy"
+            />
+            <figcaption>Página 2: mais 8 espaços, todos visíveis e usáveis.</figcaption>
+          </figure>
+        </div>
+        <ul class="cartoes">
+          <li>
+            <strong>O problema</strong>
+            <span
+              >Mods de mochila maior quebram o inventário depois de 10 a 12
+              itens: itens somem, a grade embaralha ou a tela trava.</span
+            >
+          </li>
+          <li>
+            <strong>A causa</strong>
+            <span
+              >Rastreei no código da interface: ela só cria 12 botões de item
+              para bolsos e mochila juntos, e o painel só cabe cerca de 5
+              linhas da mochila.</span
+            >
+          </li>
+          <li>
+            <strong>A correção</strong>
+            <span
+              >32 botões de item e a mochila exibida em páginas de 4 linhas,
+              com navegação pelo teclado ou controle.</span
+            >
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="titulo-trunk">
+        <h2 id="titulo-trunk">Trunk Plus · porta-malas em dobro</h2>
+        <p>
+          Todo porta-malas ganha o dobro de espaços, o galão e os kits de
+          reparo funcionam 2× mais rápido, e o cabeçalho do porta-malas mostra
+          a ocupação, como <strong>PORTA-MALAS 7/30</strong>.
+        </p>
+        <div class="galeria">
+          <figure class="galeria__larga">
+            <img
+              src="https://staticdelivery.nexusmods.com/mods/2433/images/1827/1827-1796390812-2014983134.png"
+              alt="Capa do mod: State of Decay 2 Trunk Plus v1.0, com a lista 2x trunk space em todos os veículos, 2x faster refuel, 2x faster repair e trunk counter TRUNK 7/30."
+              width="1920"
+              height="1080"
+              loading="lazy"
+            />
+            <figcaption>Capa do Trunk Plus no Nexus Mods.</figcaption>
+          </figure>
+          <figure class="galeria__larga">
+            <img
+              src="https://staticdelivery.nexusmods.com/mods/2433/images/1827/1827-1796390813-167183594.png"
+              alt="Tela do porta-malas de uma caminhonete com o cabeçalho PORTA-MALAS 0/30 e, ao lado, o inventário com a mochila paginada em BACKPACK 1/2."
+              width="1340"
+              height="680"
+              loading="lazy"
+            />
+            <figcaption>Contador no cabeçalho: PORTA-MALAS 0/30, ao lado da mochila paginada.</figcaption>
+          </figure>
+        </div>
+        <ul class="cartoes">
+          <li>
+            <strong>Porta-malas ×2</strong>
+            <span
+              >Nos 53 modelos de veículo, com DLCs: cupês de 3 para 6, sedãs
+              de 4 para 8, vans de até 15 para 30, carrinho de golfe de 40
+              para 80.</span
+            >
+          </li>
+          <li>
+            <strong>Reabastecer e reparar ×2</strong>
+            <span
+              >Galão e kit de reparo de 6,6 s para 3,3 s; kit avançado de
+              1,25 s para 0,63 s. A quantidade por uso não muda.</span
+            >
+          </li>
+          <li>
+            <strong>Contador de espaços</strong>
+            <span
+              >Edição em P-code de <code>container_menu.RefreshEnd</code> na
+              interface Iggy, feita no lugar e sem recompilar, para a
+              interface continuar estável.</span
+            >
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="titulo-stack">
+        <h2 id="titulo-stack">Como foi construído</h2>
+        <ul class="tags" aria-label="Ferramentas">
+          <li>Unreal Engine 4 (.pak)</li>
+          <li>UAssetGUI</li>
+          <li>JPEXS FFDec</li>
+          <li>P-code ActionScript</li>
+          <li>Iggy UI</li>
+          <li>repak</li>
+          <li>Vortex</li>
+          <li>Nexus Mods</li>
+        </ul>
+        <p>
+          O tamanho do porta-malas é o <code>InventorySize</code> de cada
+          definição de veículo, e a velocidade de reabastecer e reparar é o
+          <code>RefuelTime</code> e o <code>RepairTime</code> dos itens: esses
+          valores mudei com o UAssetGUI. A paginação da mochila e o contador
+          do porta-malas são edições em P-code no
+          <code>Art/UI/character.uasset</code>, feitas com o JPEXS FFDec. O
+          repak empacota tudo num <code>.pak</code> com prefixo 999, que carrega
+          depois dos arquivos do jogo e não precisa do SoD2 Mod Manager.
+        </p>
+      </section>
+
+      <section aria-labelledby="titulo-numeros">
+        <h2 id="titulo-numeros">Números</h2>
+        <ul class="numeros">
+          <li><strong>302</strong><span>downloads somando os dois mods (233 do Backpack Plus v2 e 69 do Trunk Plus)</span></li>
+          <li><strong>1.251</strong><span>visualizações das páginas dos mods no Nexus Mods</span></li>
+          <li><strong>7</strong><span>endorsements do Backpack Plus v2 nos primeiros 3 dias</span></li>
+        </ul>
+        <ul class="lista">
+          <li>Backpack Plus v2: versão 2.0.0, publicado em 3 de dezembro de 2026, com 217 downloads únicos.</li>
+          <li>Trunk Plus: versão 1.0.0, publicado em 4 de dezembro de 2026, com 62 downloads únicos.</li>
+          <li>Os dois passaram no antivírus do Nexus e têm versões opcionais com os cabeçalhos em português (MOCHILA e PORTA-MALAS).</li>
+          <li>Os dois funcionam juntos: o Trunk Plus já traz a mochila paginada, e o Backpack Plus v2 dá os 16 espaços.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="titulo-comunidade">
+        <h2 id="titulo-comunidade">O que a comunidade disse</h2>
+        <p>
+          Os comentários do Backpack Plus v2 elogiaram o mod e pediram a
+          mesma melhoria para as outras mochilas. Um jogador relatou conflito
+          com o Overpowered Backpacks; outro confirmou que os dois funcionam
+          juntos quando o Backpack Plus fica acima na ordem de carregamento,
+          e que só a mochila grande ganha os 16 espaços. Na resposta aos
+          comentários, adiantei o próximo passo, um mod para os carros, que
+          virou o Trunk Plus, publicado no dia seguinte.
+        </p>
+      </section>
+
+      <section aria-labelledby="titulo-limites">
+        <h2 id="titulo-limites">Limites</h2>
+        <p>
+          Só a mochila grande ganha 16 espaços; as outras continuam com 8. A
+          rolagem do mouse não troca de página. Os mods substituem o
+          <code>character.uasset</code>, então não funcionam com outros mods
+          que mexem na interface do inventário. Antes de desinstalar, é
+          preciso esvaziar os espaços extras, ou os itens podem se perder.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <a class="voltar" href="../index.html"
+        ><span aria-hidden="true">←</span> Voltar ao portfólio</a
+      >
+    </footer>
+  </body>
+</html>
