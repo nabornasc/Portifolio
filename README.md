@@ -37,7 +37,9 @@ apresentados nele:
   [Trunk Plus](https://www.nexusmods.com/stateofdecay2/mods/1827) (porta-malas
   em dobro, reabastecimento e reparo 2× mais rápidos e contador de espaços).
   Feitos com UAssetGUI, JPEXS FFDec (P-code) e repak a partir dos arquivos do
-  próprio jogo.
+  próprio jogo. Tem também um
+  [tópico no fórum do Nexus Mods](https://forums.nexusmods.com/topic/13550363-sod2-community-hub-mod-ideas-broken-mods-you-miss-and-your-own-mods/)
+  para juntar os pedidos de mods da comunidade.
 
 O objetivo é construir uma experiência simples, visual e funcional para
 apresentar meus estudos em desenvolvimento web, registrando não apenas o
@@ -68,7 +70,8 @@ O projeto possui sete experiências principais:
    página não tem link para ele.
 7. **Página-vitrine dos mods de State of Decay 2** — apresenta o Backpack Plus
    v2 e o Trunk Plus, com as telas, as ferramentas, os números do Nexus Mods,
-   o retorno da comunidade e os limites, e leva às páginas dos mods. Os
+   o retorno da comunidade e os limites, e leva às páginas dos mods e ao
+   tópico no fórum do Nexus Mods que junta os pedidos da comunidade. Os
    downloads, as visualizações e os endorsements são buscados ao vivo no Nexus
    Mods (CSV público de estatísticas e API GraphQL v2, sem chave); se a busca
    falhar, a página mostra a última cópia salva e avisa.
