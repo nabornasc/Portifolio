@@ -68,7 +68,10 @@ O projeto possui sete experiências principais:
    página não tem link para ele.
 7. **Página-vitrine dos mods de State of Decay 2** — apresenta o Backpack Plus
    v2 e o Trunk Plus, com as telas, as ferramentas, os números do Nexus Mods,
-   o retorno da comunidade e os limites, e leva às páginas dos mods.
+   o retorno da comunidade e os limites, e leva às páginas dos mods. Os
+   downloads, as visualizações e os endorsements são buscados ao vivo no Nexus
+   Mods (CSV público de estatísticas e API GraphQL v2, sem chave); se a busca
+   falhar, a página mostra a última cópia salva e avisa.
 
 Na página inicial, cada projeto tem um cartão interativo com a imagem do próprio
 projeto como fundo, efeito de vidro e neon. O Arandu Gestão usa o cartão grande, em
@@ -219,6 +222,7 @@ Portifolio/
 ├── projetos/motor/css/style.css       # Estilos da vitrine (âmbar)
 ├── img/motor/                         # Gráficos dos resultados do motorGrafico
 ├── projetos/sod2/css/style.css        # Estilos da vitrine (verde-oliva); imagens servidas pelo Nexus Mods
+├── projetos/sod2/js/nexus.js          # Números ao vivo do Nexus Mods na vitrine dos mods
 ├── projetos/calculadora/
 │   ├── css/style.css                  # Estilos da calculadora
 │   ├── js/operacoes.js                # Operações matemáticas

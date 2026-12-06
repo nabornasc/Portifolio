@@ -56,8 +56,8 @@
         >
       </div>
       <p class="demo-acesso">
-        Números do Nexus Mods em 6 de dezembro de 2026. As imagens são as dos
-        próprios mods, servidas pelo Nexus.
+        As imagens e os números são os dos próprios mods, servidos pelo
+        Nexus Mods.
       </p>
     </header>
 
@@ -200,14 +200,19 @@
 
       <section aria-labelledby="titulo-numeros">
         <h2 id="titulo-numeros">Números</h2>
+        <!-- Os valores abaixo são a última cópia salva (6/12/2026).
+             sod2/js/nexus.js troca por os números atuais do Nexus Mods. -->
+        <p class="nexus-status" data-nexus="status" aria-live="polite">
+          Números de 6 de dezembro de 2026. Buscando os atuais no Nexus Mods…
+        </p>
         <ul class="numeros">
-          <li><strong>302</strong><span>downloads somando os dois mods (233 do Backpack Plus v2 e 69 do Trunk Plus)</span></li>
-          <li><strong>1.251</strong><span>visualizações das páginas dos mods no Nexus Mods</span></li>
-          <li><strong>7</strong><span>endorsements do Backpack Plus v2 nos primeiros 3 dias</span></li>
+          <li><strong data-nexus="downloads-total">302</strong><span>downloads somando os dois mods (<span data-nexus="downloads-1823">233</span> do Backpack Plus v2 e <span data-nexus="downloads-1827">69</span> do Trunk Plus)</span></li>
+          <li><strong data-nexus="views-total">1.251</strong><span>visualizações das páginas dos mods no Nexus Mods</span></li>
+          <li><strong data-nexus="endorsements-total">7</strong><span>endorsements somando os dois mods</span></li>
         </ul>
         <ul class="lista">
-          <li>Backpack Plus v2: versão 2.0.0, publicado em 3 de dezembro de 2026, com 217 downloads únicos.</li>
-          <li>Trunk Plus: versão 1.0.0, publicado em 4 de dezembro de 2026, com 62 downloads únicos.</li>
+          <li>Backpack Plus v2: versão <span data-nexus="version-1823">2.0.0</span>, publicado em 3 de dezembro de 2026, com <span data-nexus="unique-1823">217</span> downloads únicos.</li>
+          <li>Trunk Plus: versão <span data-nexus="version-1827">1.0.0</span>, publicado em 4 de dezembro de 2026, com <span data-nexus="unique-1827">62</span> downloads únicos.</li>
           <li>Os dois passaram no antivírus do Nexus e têm versões opcionais com os cabeçalhos em português (MOCHILA e PORTA-MALAS).</li>
           <li>Os dois funcionam juntos: o Trunk Plus já traz a mochila paginada, e o Backpack Plus v2 dá os 16 espaços.</li>
         </ul>
@@ -243,5 +248,6 @@
         ><span aria-hidden="true">←</span> Voltar ao portfólio</a
       >
     </footer>
+    <script src="sod2/js/nexus.js" defer></script>
   </body>
 </html>

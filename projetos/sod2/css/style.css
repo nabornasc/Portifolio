@@ -213,6 +213,12 @@ section > p {
   text-align: center;
 }
 
+/* Origem dos números (cópia salva ou ao vivo do Nexus Mods) */
+.nexus-status {
+  margin: -0.4rem 0 1rem;
+  font-size: 0.85rem;
+}
+
 /* Capturas em pé do inventário (420 × 1000) */
 .galeria__alta img {
   max-width: 14rem;
