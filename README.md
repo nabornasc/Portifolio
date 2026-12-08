@@ -95,7 +95,7 @@ O projeto possui sete experiências principais:
 6. **Página-vitrine do motorGrafico** — apresenta a ideia, os gráficos dos
    resultados, a stack, os números e os limites. O código é privado, então a
    página não tem link para ele.
-7. **Página-vitrine dos mods de State of Decay 2** — apresenta os catorze mods
+7. **Página-vitrine dos mods de State of Decay 2** — apresenta os quinze mods
    (grade com a capa, o resumo e os downloads de cada um) e detalha o Backpack
    Plus e o Trunk Plus, com as telas, as ferramentas, os números do Nexus Mods,
    o retorno da comunidade e os limites, e leva às páginas dos mods e ao
