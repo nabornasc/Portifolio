@@ -30,7 +30,7 @@ apresentados nele:
   determinismo: 8 casos de estudo medidos, um mini motor (ECS, job system com
   work stealing, grafo de tarefas) que fica 2,2× mais rápido com 4 executores,
   e a comparação com o 0 A.D., medido com e sem gráficos. O código é privado.
-- **Mods State of Decay 2** *(projeto 06)* — treze mods publicados no
+- **Mods State of Decay 2** *(projeto 06)* — catorze mods publicados no
   [Nexus Mods](https://www.nexusmods.com/profile/nabornasc/mods), todos para a
   versão 38.2 e feitos a partir dos arquivos do próprio jogo:
   [Backpack Plus v3](https://www.nexusmods.com/stateofdecay2/mods/1823) (todas as
@@ -56,9 +56,11 @@ apresentados nele:
   [Safezone Plus](https://www.nexusmods.com/stateofdecay2/mods/1848) (zona segura
   da base em tamanhos intermediários),
   [Loot Balance](https://www.nexusmods.com/stateofdecay2/mods/1849) (menos saque
-  no mapa) e
+  no mapa),
   [Bigger Hordes](https://www.nexusmods.com/stateofdecay2/mods/1850) (hordas
-  maiores). Feitos com UAssetGUI, JPEXS FFDec (P-code),
+  maiores) e
+  [Light Plus](https://www.nexusmods.com/stateofdecay2/mods/1852) (lanterna e
+  faróis mais fortes). Feitos com UAssetGUI, JPEXS FFDec (P-code),
   repak, um kit de mod do Unreal 4.13 com C++ e testes automáticos no jogo em
   PowerShell com OCR. Tem também um
   [tópico no fórum do Nexus Mods](https://forums.nexusmods.com/topic/13550363-sod2-community-hub-mod-ideas-broken-mods-you-miss-and-your-own-mods/)
@@ -91,7 +93,7 @@ O projeto possui sete experiências principais:
 6. **Página-vitrine do motorGrafico** — apresenta a ideia, os gráficos dos
    resultados, a stack, os números e os limites. O código é privado, então a
    página não tem link para ele.
-7. **Página-vitrine dos mods de State of Decay 2** — apresenta os treze mods
+7. **Página-vitrine dos mods de State of Decay 2** — apresenta os catorze mods
    (grade com a capa, o resumo e os downloads de cada um) e detalha o Backpack
    Plus e o Trunk Plus, com as telas, as ferramentas, os números do Nexus Mods,
    o retorno da comunidade e os limites, e leva às páginas dos mods e ao
