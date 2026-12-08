@@ -7,7 +7,7 @@
 // aviso diz isso; o erro vai para o console.
 
 const ID_DO_JOGO = 2433; // State of Decay 2 no Nexus Mods
-const MODS = [1823, 1827, 1837, 1838, 1839, 1840, 1844, 1845]; // Backpack, Trunk, Facility, Pockets, HUD, Timers, Outposts, Companion AI
+const MODS = [1823, 1827, 1837, 1838, 1839, 1840, 1844, 1845, 1846, 1847]; // Backpack, Trunk, Facility, Pockets, HUD, Timers, Outposts, Companion AI, Enclaves, Infirmary
 
 const URL_ESTATISTICAS = `https://staticstats.nexusmods.com/live_download_counts/mods/${ID_DO_JOGO}.csv`;
 const URL_GRAPHQL = "https://api.nexusmods.com/v2/graphql";
@@ -27,9 +27,12 @@ async function buscarEstatisticas() {
       estatisticas[id] = { total, unicos, visualizacoes };
     }
   }
+  // Mod recém-publicado demora a entrar no CSV: conta como zero em vez de
+  // derrubar a atualização dos outros.
   for (const id of MODS) {
     if (!estatisticas[id]) {
-      throw new Error(`mod ${id} não está no CSV de estatísticas`);
+      console.warn(`mod ${id} ainda não está no CSV de estatísticas`);
+      estatisticas[id] = { total: 0, unicos: 0, visualizacoes: 0 };
     }
   }
   return estatisticas;
