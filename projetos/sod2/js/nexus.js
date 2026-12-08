@@ -7,7 +7,7 @@
 // aviso diz isso; o erro vai para o console.
 
 const ID_DO_JOGO = 2433; // State of Decay 2 no Nexus Mods
-const MODS = [1823, 1827, 1837, 1838, 1839, 1840, 1844, 1845, 1846, 1847, 1848]; // Backpack, Trunk, Facility, Pockets, HUD, Timers, Outposts, Companion AI, Enclaves, Infirmary, Safezone
+const MODS = [1823, 1827, 1837, 1838, 1839, 1840, 1844, 1845, 1846, 1847, 1848, 1849, 1850]; // Backpack, Trunk, Facility, Pockets, HUD, Timers, Outposts, Companion AI, Enclaves, Infirmary, Safezone, Loot, Hordes
 
 const URL_ESTATISTICAS = `https://staticstats.nexusmods.com/live_download_counts/mods/${ID_DO_JOGO}.csv`;
 const URL_GRAPHQL = "https://api.nexusmods.com/v2/graphql";
