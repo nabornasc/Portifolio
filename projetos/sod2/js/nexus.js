@@ -7,7 +7,7 @@
 // aviso diz isso; o erro vai para o console.
 
 const ID_DO_JOGO = 2433; // State of Decay 2 no Nexus Mods
-const MODS = [1823, 1827]; // Backpack Plus v2, Trunk Plus
+const MODS = [1823, 1827, 1837, 1838, 1839, 1840, 1844, 1845]; // Backpack, Trunk, Facility, Pockets, HUD, Timers, Outposts, Companion AI
 
 const URL_ESTATISTICAS = `https://staticstats.nexusmods.com/live_download_counts/mods/${ID_DO_JOGO}.csv`;
 const URL_GRAPHQL = "https://api.nexusmods.com/v2/graphql";
@@ -94,7 +94,7 @@ async function atualizarNumeros() {
   } catch (erro) {
     console.error("Não foi possível atualizar os números do Nexus Mods:", erro);
     aviso.textContent =
-      "Não foi possível falar com o Nexus Mods agora. Os números abaixo são de 6 de dezembro de 2026.";
+      "Não foi possível falar com o Nexus Mods agora. Os números abaixo são de 8 de dezembro de 2026.";
   }
 }
 

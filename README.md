@@ -30,14 +30,27 @@ apresentados nele:
   determinismo: 8 casos de estudo medidos, um mini motor (ECS, job system com
   work stealing, grafo de tarefas) que fica 2,2× mais rápido com 4 executores,
   e a comparação com o 0 A.D., medido com e sem gráficos. O código é privado.
-- **Mods State of Decay 2** *(projeto 06)* — dois mods publicados no
-  [Nexus Mods](https://www.nexusmods.com/profile/nabornasc/mods):
-  [Backpack Plus v2](https://www.nexusmods.com/stateofdecay2/mods/1823)
-  (mochila de 16 espaços com o inventário em páginas) e
-  [Trunk Plus](https://www.nexusmods.com/stateofdecay2/mods/1827) (porta-malas
-  em dobro, reabastecimento e reparo 2× mais rápidos e contador de espaços).
-  Feitos com UAssetGUI, JPEXS FFDec (P-code) e repak a partir dos arquivos do
-  próprio jogo. Tem também um
+- **Mods State of Decay 2** *(projeto 06)* — oito mods publicados no
+  [Nexus Mods](https://www.nexusmods.com/profile/nabornasc/mods), todos para a
+  versão 38.2 e feitos a partir dos arquivos do próprio jogo:
+  [Backpack Plus v3](https://www.nexusmods.com/stateofdecay2/mods/1823) (todas as
+  mochilas maiores e mais leves, com o inventário em páginas),
+  [Trunk Plus](https://www.nexusmods.com/stateofdecay2/mods/1827) (porta-malas em
+  dobro, reabastecer e reparar 2× mais rápido),
+  [Facility Plus](https://www.nexusmods.com/stateofdecay2/mods/1837) (3 mods por
+  facility e ações em páginas),
+  [Pockets Plus](https://www.nexusmods.com/stateofdecay2/mods/1838) (bolso extra em
+  mais especializações),
+  [HUD Plus](https://www.nexusmods.com/stateofdecay2/mods/1839) (motor e lataria
+  do carro no HUD),
+  [Mission Timers Plus](https://www.nexusmods.com/stateofdecay2/mods/1840) (prazos
+  de missão ×3),
+  [Outposts Plus](https://www.nexusmods.com/stateofdecay2/mods/1844) (defesas e
+  funções de facility nos outposts) e
+  [Companion AI Plus](https://www.nexusmods.com/stateofdecay2/mods/1845)
+  (seguidores que atiram e reagem). Feitos com UAssetGUI, JPEXS FFDec (P-code),
+  repak, um kit de mod do Unreal 4.13 com C++ e testes automáticos no jogo em
+  PowerShell com OCR. Tem também um
   [tópico no fórum do Nexus Mods](https://forums.nexusmods.com/topic/13550363-sod2-community-hub-mod-ideas-broken-mods-you-miss-and-your-own-mods/)
   para juntar os pedidos de mods da comunidade.
 
@@ -68,8 +81,9 @@ O projeto possui sete experiências principais:
 6. **Página-vitrine do motorGrafico** — apresenta a ideia, os gráficos dos
    resultados, a stack, os números e os limites. O código é privado, então a
    página não tem link para ele.
-7. **Página-vitrine dos mods de State of Decay 2** — apresenta o Backpack Plus
-   v2 e o Trunk Plus, com as telas, as ferramentas, os números do Nexus Mods,
+7. **Página-vitrine dos mods de State of Decay 2** — apresenta os oito mods
+   (grade com a capa, o resumo e os downloads de cada um) e detalha o Backpack
+   Plus e o Trunk Plus, com as telas, as ferramentas, os números do Nexus Mods,
    o retorno da comunidade e os limites, e leva às páginas dos mods e ao
    tópico no fórum do Nexus Mods que junta os pedidos da comunidade. Os
    downloads, as visualizações e os endorsements são buscados ao vivo no Nexus
