@@ -5,309 +5,309 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Oito mods para State of Decay 2 publicados no Nexus Mods: mochilas, porta-malas, facilities, bolsos, HUD do veículo, prazos de missão, outposts e IA dos seguidores, todos feitos a partir dos arquivos do jogo."
+      content="Mods de State of Decay 2 publicados no Nexus Mods por Nabor N Silva: inventário em páginas, porta-malas, HUD do veículo, base, hordas e um mod menu, todos feitos a partir dos arquivos do jogo."
+    />
+    <meta name="theme-color" content="#0d0f0b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mods State of Decay 2 · Nabor N Silva" />
+    <meta
+      property="og:description"
+      content="Mods publicados no Nexus Mods, feitos a partir dos arquivos do jogo: interface em Flash editada em P-code, HUD gerado em C++ e testes automáticos no jogo."
+    />
+    <meta
+      property="og:image"
+      content="https://staticdelivery.nexusmods.com/mods/2433/images/1853/1853-1796769999-813679572.png"
     />
     <title>Mods State of Decay 2 · Portfólio Nabor N Silva</title>
     <link rel="shortcut icon" href="../img/favicon.ico" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
+    />
+    <link rel="preconnect" href="https://staticdelivery.nexusmods.com" />
     <link rel="stylesheet" href="sod2/css/style.css" />
-    <script>
-      // Aplica o tema salvo no portfólio antes da página aparecer (evita piscar).
-      if (localStorage.getItem("tema") === "escuro") {
-        document.documentElement.classList.add("dark");
-      }
-    </script>
+    <!-- Esta vitrine tem identidade própria e é sempre escura; não segue o tema do portfólio. -->
   </head>
   <body>
-    <a class="voltar" href="../index.html"
-      ><span aria-hidden="true">←</span> Voltar ao portfólio</a
-    >
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <nav class="topo" aria-label="Navegação">
+      <a class="topo__voltar" href="../index.html"><span aria-hidden="true">←</span> Portfólio</a>
+      <a class="topo__nexus" href="https://www.nexusmods.com/profile/nabornasc/mods" target="_blank" rel="noopener noreferrer"
+        >Nexus Mods <span aria-hidden="true">↗</span></a
+      >
+    </nav>
 
     <header class="hero">
-      <p class="eyebrow">Projeto 06 · Modding · Unreal Engine 4 · publicado</p>
-      <h1>Mods State of Decay 2</h1>
-      <p class="lead">
-        Oito mods de qualidade de vida para State of Decay 2, publicados no
-        Nexus Mods e instaláveis pelo Vortex. Todos foram feitos a partir dos
-        arquivos do próprio jogo (versão 38.2): editei os assets do Unreal
-        Engine 4, o código da interface em Flash (Iggy) e, no HUD, gerei
-        blueprints por código num kit de mod do Unreal 4.13, sem usar arquivos
-        de outros mods.
-      </p>
-
-      <div class="acoes">
-        <a class="botao primario" href="#titulo-mods">Ver os quinze mods</a>
-        <a
-          class="botao secundario"
-          href="https://www.nexusmods.com/profile/nabornasc/mods"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Meu perfil no Nexus Mods</a
-        >
+      <img
+        class="hero__fundo"
+        src="https://staticdelivery.nexusmods.com/mods/2433/images/1853/1853-1796769999-813679572.png"
+        alt=""
+        width="1920"
+        height="1080"
+        fetchpriority="high"
+      />
+      <div class="hero__conteudo">
+        <p class="rotulo">Projeto 06 · Modding · Unreal Engine 4</p>
+        <h1>Mods para <span>State of Decay&nbsp;2</span></h1>
+        <p class="hero__lead">
+          Mods de qualidade de vida publicados no Nexus Mods e instaláveis pelo
+          Vortex. Todos foram feitos a partir dos arquivos do próprio jogo
+          (versão <span data-sod2="versao-jogo">38.2</span>): editei os assets do
+          Unreal Engine 4, o código da interface em Flash e, no HUD, gerei
+          blueprints por código em C++, sem usar arquivos de outros mods.
+        </p>
+        <div class="hero__acoes">
+          <a class="botao botao--primario" href="#catalogo-titulo">Ver o catálogo</a>
+          <a class="botao botao--fantasma" href="#bastidores-titulo">Como foi feito</a>
+        </div>
       </div>
-      <p class="demo-acesso">
-        As imagens e os números são os dos próprios mods, servidos pelo
-        Nexus Mods.
-      </p>
+
+      <section class="painel" aria-labelledby="painel-titulo">
+        <h2 id="painel-titulo" class="visualmente-oculto">Números no Nexus Mods</h2>
+        <ul class="painel__lista">
+          <li><strong data-sod2="mods">—</strong><span>mods publicados</span></li>
+          <li><strong data-sod2="downloads">—</strong><span>downloads</span></li>
+          <li><strong data-sod2="views">—</strong><span>visualizações</span></li>
+          <li><strong data-sod2="endorsements">—</strong><span>endorsements</span></li>
+        </ul>
+        <p class="painel__status" data-sod2="status" aria-live="polite">
+          Os números aparecem com o JavaScript ligado.
+        </p>
+      </section>
     </header>
 
-    <main>
-      <section aria-labelledby="titulo-mods">
-        <h2 id="titulo-mods">Os quinze mods</h2>
-        <ul class="mods">
-          <li>
-            <img src="https://staticdelivery.nexusmods.com/mods/2433/images/1823/1823-1796661166-2090023896.png" alt="Capa do Backpack Plus v3 no Nexus Mods." width="1920" height="1080" loading="lazy" />
-            <div class="mods__corpo">
-              <strong>Backpack Plus v3</strong>
-              <p>Todas as mochilas maiores e mais leves, em escada (6 a 24 espaços), com o inventário em páginas.</p>
-              <p><span data-nexus="downloads-1823">…</span> downloads · versão <span data-nexus="version-1823">…</span></p>
-              <a href="https://www.nexusmods.com/stateofdecay2/mods/1823" target="_blank" rel="noopener noreferrer">Ver no Nexus <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
-          <li>
-            <img src="https://staticdelivery.nexusmods.com/mods/2433/images/1827/1827-1796390812-2014983134.png" alt="Capa do Trunk Plus no Nexus Mods." width="1920" height="1080" loading="lazy" />
-            <div class="mods__corpo">
-              <strong>Trunk Plus</strong>
-              <p>Porta-malas em dobro nos 53 veículos, reabastecer e reparar 2× mais rápido e contador de espaços.</p>
-              <p><span data-nexus="downloads-1827">…</span> downloads · versão <span data-nexus="version-1827">…</span></p>
-              <a href="https://www.nexusmods.com/stateofdecay2/mods/1827" target="_blank" rel="noopener noreferrer">Ver no Nexus <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
-          <li>
-            <img src="https://staticdelivery.nexusmods.com/mods/2433/images/1837/1837-1796650201-2069544029.png" alt="Capa do Facility Plus no Nexus Mods." width="1920" height="1080" loading="lazy" />
-            <div class="mods__corpo">
-              <strong>Facility Plus</strong>
-              <p>3 espaços de mod por facility e a lista de ações em páginas, para usar todas as ações dos mods.</p>
-              <p><span data-nexus="downloads-1837">…</span> downloads · versão <span data-nexus="version-1837">…</span></p>
-              <a href="https://www.nexusmods.com/stateofdecay2/mods/1837" target="_blank" rel="noopener noreferrer">Ver no Nexus <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
-          <li>
-            <img src="https://staticdelivery.nexusmods.com/mods/2433/images/1838/1838-1796657069-1520493614.png" alt="Capa do Pockets Plus no Nexus Mods." width="1920" height="1080" loading="lazy" />
-            <div class="mods__corpo">
-              <strong>Pockets Plus</strong>
-              <p>O bolso extra em todas as especializações de Cardio e Wits, não só em Backpacking e Resourcefulness.</p>
-              <p><span data-nexus="downloads-1838">…</span> downloads · versão <span data-nexus="version-1838">…</span></p>
-              <a href="https://www.nexusmods.com/stateofdecay2/mods/1838" target="_blank" rel="noopener noreferrer">Ver no Nexus <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
-          <li>
-            <img src="https://staticdelivery.nexusmods.com/mods/2433/images/1839/1839-1796677486-852493301.png" alt="Capa do HUD Plus no Nexus Mods." width="1920" height="1080" loading="lazy" />
-            <div class="mods__corpo">
-              <strong>HUD Plus</strong>
-              <p>Saúde do motor e da lataria embaixo do medidor de combustível, no mesmo estilo do jogo.</p>
-              <p><span data-nexus="downloads-1839">…</span> downloads · versão <span data-nexus="version-1839">…</span></p>
-              <a href="https://www.nexusmods.com/stateofdecay2/mods/1839" target="_blank" rel="noopener noreferrer">Ver no Nexus <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
-          <li>
-            <img src="https://staticdelivery.nexusmods.com/mods/2433/images/1840/1840-1796679819-1127399432.png" alt="Capa do Mission Timers Plus no Nexus Mods." width="1920" height="1080" loading="lazy" />
-            <div class="mods__corpo">
-              <strong>Mission Timers Plus</strong>
-              <p>Todos os prazos de missão ×3, trocando só os números nos arquivos da 38.2.</p>
-              <p><span data-nexus="downloads-1840">…</span> downloads · versão <span data-nexus="version-1840">…</span></p>
-              <a href="https://www.nexusmods.com/stateofdecay2/mods/1840" target="_blank" rel="noopener noreferrer">Ver no Nexus <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
-          <li>
-            <img src="https://staticdelivery.nexusmods.com/mods/2433/images/1844/1844-1796728436-1075492960.png" alt="Capa do Outposts Plus no Nexus Mods." width="1920" height="1080" loading="lazy" />
-            <div class="mods__corpo">
-              <strong>Outposts Plus</strong>
-              <p>Defesas em todos os outposts e funções de facility nos outposts de recurso de nível 2 e 3.</p>
-              <p><span data-nexus="downloads-1844">…</span> downloads · versão <span data-nexus="version-1844">…</span></p>
-              <a href="https://www.nexusmods.com/stateofdecay2/mods/1844" target="_blank" rel="noopener noreferrer">Ver no Nexus <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
-          <li>
-            <img src="https://staticdelivery.nexusmods.com/mods/2433/images/1845/1845-1796728733-805714874.png" alt="Capa do Companion AI Plus no Nexus Mods." width="1920" height="1080" loading="lazy" />
-            <div class="mods__corpo">
-              <strong>Companion AI Plus</strong>
-              <p>Seguidores que usam a arma em combate, ajudam o líder e se esquivam em vez de ficar parados.</p>
-              <p><span data-nexus="downloads-1845">…</span> downloads · versão <span data-nexus="version-1845">…</span></p>
-              <a href="https://www.nexusmods.com/stateofdecay2/mods/1845" target="_blank" rel="noopener noreferrer">Ver no Nexus <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
-          <li>
-            <img src="https://staticdelivery.nexusmods.com/mods/2433/images/1846/1846-1796746545-180926702.png" alt="Capa do Enclaves Plus no Nexus Mods." width="1920" height="1080" loading="lazy" />
-            <div class="mods__corpo">
-              <strong>Enclaves Plus</strong>
-              <p>Recrutar um vizinho sem perder o enclave, e o dobro de itens para trocar com vizinhos e comerciantes.</p>
-              <p><span data-nexus="downloads-1846">…</span> downloads · versão <span data-nexus="version-1846">…</span></p>
-              <a href="https://www.nexusmods.com/stateofdecay2/mods/1846" target="_blank" rel="noopener noreferrer">Ver no Nexus <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
-          <li>
-            <img src="https://staticdelivery.nexusmods.com/mods/2433/images/1847/1847-1796746837-249105224.png" alt="Capa do Infirmary Beds no Nexus Mods." width="1920" height="1080" loading="lazy" />
-            <div class="mods__corpo">
-              <strong>Infirmary Beds</strong>
-              <p>Toda enfermaria dá camas para dormir, tantas quanto os leitos de tratamento da praga (1 a 3).</p>
-              <p><span data-nexus="downloads-1847">…</span> downloads · versão <span data-nexus="version-1847">…</span></p>
-              <a href="https://www.nexusmods.com/stateofdecay2/mods/1847" target="_blank" rel="noopener noreferrer">Ver no Nexus <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
-          <li>
-            <img src="https://staticdelivery.nexusmods.com/mods/2433/images/1848/1848-1796753153-1796583459.png" alt="Capa do Safezone Plus no Nexus Mods." width="1920" height="1080" loading="lazy" />
-            <div class="mods__corpo">
-              <strong>Safezone Plus</strong>
-              <p>Zona segura da base maior, em tamanhos intermediários: 90, 110 ou 145 m (no jogo base, 72,5 m).</p>
-              <p><span data-nexus="downloads-1848">…</span> downloads · versão <span data-nexus="version-1848">…</span></p>
-              <a href="https://www.nexusmods.com/stateofdecay2/mods/1848" target="_blank" rel="noopener noreferrer">Ver no Nexus <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
-          <li>
-            <img src="https://staticdelivery.nexusmods.com/mods/2433/images/1849/1849-1796754780-316149331.png" alt="Capa do Loot Balance no Nexus Mods." width="1920" height="1080" loading="lazy" />
-            <div class="mods__corpo">
-              <strong>Loot Balance</strong>
-              <p>Menos saque no mapa: a cota de cada mapa em 0,5×, 0,75× ou 0,25×, sem mexer em veículos e itens únicos.</p>
-              <p><span data-nexus="downloads-1849">…</span> downloads · versão <span data-nexus="version-1849">…</span></p>
-              <a href="https://www.nexusmods.com/stateofdecay2/mods/1849" target="_blank" rel="noopener noreferrer">Ver no Nexus <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
-          <li>
-            <img src="https://staticdelivery.nexusmods.com/mods/2433/images/1850/1850-1796755062-2132424941.png" alt="Capa do Bigger Hordes no Nexus Mods." width="1920" height="1080" loading="lazy" />
-            <div class="mods__corpo">
-              <strong>Bigger Hordes</strong>
-              <p>Hordas comuns e de praga com 2×, 1,5× ou 3× zumbis; os freaks da horda continuam um só.</p>
-              <p><span data-nexus="downloads-1850">…</span> downloads · versão <span data-nexus="version-1850">…</span></p>
-              <a href="https://www.nexusmods.com/stateofdecay2/mods/1850" target="_blank" rel="noopener noreferrer">Ver no Nexus <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
-          <li>
-            <img src="https://staticdelivery.nexusmods.com/mods/2433/images/1852/1852-1796766157-703804973.png" alt="Capa do Light Plus no Nexus Mods." width="1920" height="1080" loading="lazy" />
-            <div class="mods__corpo">
-              <strong>Light Plus</strong>
-              <p>Lanterna e faróis mais fortes, no meio-termo, sem integração e sem nada rodando em segundo plano.</p>
-              <p><span data-nexus="downloads-1852">…</span> downloads · versão <span data-nexus="version-1852">…</span></p>
-              <a href="https://www.nexusmods.com/stateofdecay2/mods/1852" target="_blank" rel="noopener noreferrer">Ver no Nexus <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
-          <li>
-            <img src="https://staticdelivery.nexusmods.com/mods/2433/images/1853/1853-1796769999-813679572.png" alt="Capa do Creator Menu no Nexus Mods, com o menu aberto no jogo." width="1920" height="1080" loading="lazy" />
-            <div class="mods__corpo">
-              <strong>Creator Menu</strong>
-              <p>Mod menu por teclado (F7) com aba de gravação para criadores, sem substituir nenhum arquivo do jogo.</p>
-              <p><span data-nexus="downloads-1853">…</span> downloads · versão <span data-nexus="version-1853">…</span></p>
-              <a href="https://www.nexusmods.com/stateofdecay2/mods/1853" target="_blank" rel="noopener noreferrer">Ver no Nexus <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
-        </ul>
+    <div class="faixa" aria-hidden="true"></div>
+
+    <main id="conteudo">
+      <section class="leitura" aria-labelledby="leitura-titulo">
+        <h2 id="leitura-titulo" class="visualmente-oculto">Para quem é esta página</h2>
+        <article class="leitura__bloco">
+          <p class="rotulo">Se você joga</p>
+          <h3>Instale e jogue</h3>
+          <ul>
+            <li>Instale pelo Vortex ou à mão. O <code>.pak</code> com prefixo 999 carrega depois dos arquivos do jogo e não precisa do SoD2 Mod Manager (o HUD Plus é a exceção).</li>
+            <li>Todos são para a versão <span data-sod2="versao-jogo">38.2</span> do jogo e passaram no antivírus do Nexus Mods.</li>
+            <li>Os mods que mostram texto na tela têm versões com os cabeçalhos em português.</li>
+          </ul>
+          <a class="leitura__link" href="#catalogo-titulo">Escolher mods <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="leitura__bloco">
+          <p class="rotulo">Se você avalia meu trabalho</p>
+          <h3>Engenharia reversa de ponta a ponta</h3>
+          <ul>
+            <li>Valores dos assets do Unreal Engine 4 editados com o UAssetGUI.</li>
+            <li>Interface em Flash (Iggy) editada em P-code no lugar, sem recompilar.</li>
+            <li>Widget e ator do HUD gerados por um commandlet em C++ no Unreal 4.13.</li>
+            <li>Um <code>build.py</code> por mod e testes automáticos no jogo com OCR.</li>
+          </ul>
+          <a class="leitura__link" href="#bastidores-titulo">Ver os bastidores <span aria-hidden="true">→</span></a>
+        </article>
       </section>
 
-      <section aria-labelledby="titulo-backpack">
-        <h2 id="titulo-backpack">Backpack Plus · mochila em páginas</h2>
-        <p>
-          Na v3, todas as mochilas ficam maiores e mais leves, em escada
-          (ultraleve 6, pequena 8, média 10, extragrande 16, grande 24
-          espaços), e a tela do inventário mostra a mochila em páginas, com o
-          cabeçalho <strong>MOCHILA 1/3</strong>. A v2 só dava 16 espaços à
-          mochila grande. Para trocar de página, basta descer da
-          última linha ou apertar para a direita na coluna da direita.
-        </p>
-        <div class="galeria">
-          <figure class="galeria__alta">
-            <img
-              src="https://staticdelivery.nexusmods.com/mods/2433/images/1823/1823-1796299384-1661803870.png"
-              alt="Tela de inventário do jogo em português com equipamento, bolsos e a mochila na página 1 de 2, com dois itens e o resto dos espaços vazios."
-              width="420"
-              height="1000"
-              loading="lazy"
-            />
-            <figcaption>Página 1 da mochila: MOCHILA 1/2.</figcaption>
-          </figure>
-          <figure class="galeria__alta">
-            <img
-              src="https://staticdelivery.nexusmods.com/mods/2433/images/1823/1823-1796299384-1019282354.png"
-              alt="A mesma tela de inventário com a mochila na página 2 de 2, mostrando mais 8 espaços."
-              width="420"
-              height="1000"
-              loading="lazy"
-            />
-            <figcaption>Página 2: mais 8 espaços, todos visíveis e usáveis.</figcaption>
-          </figure>
+      <section class="secao" aria-labelledby="catalogo-titulo">
+        <header class="secao__topo">
+          <p class="rotulo">Catálogo</p>
+          <h2 id="catalogo-titulo"><span data-sod2="mods-extenso">Os</span> mods</h2>
+        </header>
+
+        <div class="controles">
+          <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+          <label class="ordem">
+            <span>Ordenar</span>
+            <select id="ordem">
+              <option value="publicacao">Publicação</option>
+              <option value="recentes">Mais recentes</option>
+              <option value="downloads">Mais baixados</option>
+            </select>
+          </label>
         </div>
-        <ul class="cartoes">
-          <li>
-            <strong>O problema</strong>
-            <span
-              >Mods de mochila maior quebram o inventário depois de 10 a 12
-              itens: itens somem, a grade embaralha ou a tela trava.</span
-            >
-          </li>
-          <li>
-            <strong>A causa</strong>
-            <span
-              >Rastreei no código da interface: ela só cria 12 botões de item
-              para bolsos e mochila juntos, e o painel só cabe cerca de 5
-              linhas da mochila.</span
-            >
-          </li>
-          <li>
-            <strong>A correção</strong>
-            <span
-              >32 botões de item e a mochila exibida em páginas de 4 linhas,
-              com navegação pelo teclado ou controle.</span
-            >
-          </li>
-        </ul>
+        <p class="catalogo-info" id="catalogo-info" aria-live="polite"></p>
+
+        <ul class="catalogo" id="catalogo"></ul>
+        <noscript>
+          <p class="aviso-nojs">
+            O catálogo é montado com JavaScript. Veja todos os mods no
+            <a href="https://www.nexusmods.com/profile/nabornasc/mods">meu perfil no Nexus Mods</a>.
+          </p>
+        </noscript>
       </section>
 
-      <section aria-labelledby="titulo-trunk">
-        <h2 id="titulo-trunk">Trunk Plus · porta-malas em dobro</h2>
-        <p>
-          Todo porta-malas ganha o dobro de espaços, o galão e os kits de
-          reparo funcionam 2× mais rápido, e o cabeçalho do porta-malas mostra
-          a ocupação, como <strong>PORTA-MALAS 7/30</strong>.
+      <section class="secao" aria-labelledby="bastidores-titulo">
+        <header class="secao__topo">
+          <p class="rotulo">Bastidores</p>
+          <h2 id="bastidores-titulo">Quatro problemas e como resolvi</h2>
+        </header>
+
+        <article class="caso">
+          <div class="caso__texto">
+            <p class="caso__num">01 · Backpack Plus</p>
+            <h3>Inventário em páginas</h3>
+            <p>
+              Na v3, todas as mochilas ficam maiores e mais leves, em escada
+              (ultraleve 6, pequena 8, média 10, extragrande 16, grande 24
+              espaços), e a tela do inventário mostra a mochila em páginas, com o
+              cabeçalho <strong>MOCHILA 1/3</strong>. Para trocar de página, basta
+              descer da última linha ou apertar para a direita na coluna da direita.
+            </p>
+            <dl class="pcs">
+              <div>
+                <dt>Problema</dt>
+                <dd>Mods de mochila maior quebram o inventário depois de 10 a 12 itens: itens somem, a grade embaralha ou a tela trava.</dd>
+              </div>
+              <div>
+                <dt>Causa</dt>
+                <dd>Rastreei no código da interface: ela só cria 12 botões de item para bolsos e mochila juntos, e o painel só cabe cerca de 5 linhas da mochila.</dd>
+              </div>
+              <div>
+                <dt>Solução</dt>
+                <dd>32 botões de item e a mochila exibida em páginas de 4 linhas, com navegação pelo teclado ou controle.</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="caso__imagens caso__imagens--par">
+            <figure>
+              <img
+                src="https://staticdelivery.nexusmods.com/mods/2433/images/1823/1823-1796299384-1661803870.png"
+                alt="Tela de inventário do jogo em português com equipamento, bolsos e a mochila na página 1 de 2, com dois itens e o resto dos espaços vazios."
+                width="420"
+                height="1000"
+                loading="lazy"
+              />
+              <figcaption>Página 1: MOCHILA 1/2.</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="https://staticdelivery.nexusmods.com/mods/2433/images/1823/1823-1796299384-1019282354.png"
+                alt="A mesma tela de inventário com a mochila na página 2 de 2, mostrando mais 8 espaços."
+                width="420"
+                height="1000"
+                loading="lazy"
+              />
+              <figcaption>Página 2: mais 8 espaços usáveis.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="caso caso--invertido">
+          <div class="caso__texto">
+            <p class="caso__num">02 · Trunk Plus</p>
+            <h3>Contador no porta-malas</h3>
+            <p>
+              Todo porta-malas ganha o dobro de espaços, o galão e os kits de
+              reparo funcionam 2× mais rápido, e o cabeçalho mostra a ocupação,
+              como <strong>PORTA-MALAS 7/30</strong>.
+            </p>
+            <dl class="pcs">
+              <div>
+                <dt>Porta-malas ×2</dt>
+                <dd>O <code>InventorySize</code> dos 53 modelos de veículo, com DLCs: cupês de 3 para 6, sedãs de 4 para 8, vans de até 15 para 30, carrinho de golfe de 40 para 80.</dd>
+              </div>
+              <div>
+                <dt>Reabastecer e reparar ×2</dt>
+                <dd><code>RefuelTime</code> e <code>RepairTime</code>: galão e kit de reparo de 6,6 s para 3,3 s; kit avançado de 1,25 s para 0,63 s. A quantidade por uso não muda.</dd>
+              </div>
+              <div>
+                <dt>Contador</dt>
+                <dd>Edição em P-code de <code>container_menu.RefreshEnd</code> na interface Iggy, feita no lugar e sem recompilar, para a interface continuar estável.</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="caso__imagens">
+            <figure>
+              <img
+                src="https://staticdelivery.nexusmods.com/mods/2433/images/1827/1827-1796390813-167183594.png"
+                alt="Tela do porta-malas de uma caminhonete com o cabeçalho PORTA-MALAS 0/30 e, ao lado, o inventário com a mochila paginada em BACKPACK 1/2."
+                width="1340"
+                height="680"
+                loading="lazy"
+              />
+              <figcaption>Contador no cabeçalho: PORTA-MALAS 0/30, ao lado da mochila paginada.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="caso">
+          <div class="caso__texto">
+            <p class="caso__num">03 · HUD Plus</p>
+            <h3>HUD gerado por código</h3>
+            <p>
+              A saúde do motor e da lataria aparece embaixo do medidor de
+              combustível, no mesmo estilo do jogo. Em vez de montar o widget à
+              mão ou partir de arquivos de outros mods, um commandlet em C++ gera
+              o widget e o ator no editor de um kit de mod do Unreal 4.13. O SoD2
+              Mod Manager carrega o ator no jogo.
+            </p>
+          </div>
+          <div class="caso__imagens">
+            <figure>
+              <img
+                src="https://staticdelivery.nexusmods.com/mods/2433/images/1839/1839-1796677486-852493301.png"
+                alt="Capa do HUD Plus no Nexus Mods."
+                width="1920"
+                height="1080"
+                loading="lazy"
+              />
+              <figcaption>Capa do HUD Plus no Nexus Mods.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="caso caso--invertido">
+          <div class="caso__texto">
+            <p class="caso__num">04 · Todos os mods</p>
+            <h3>Testado no jogo de verdade</h3>
+            <p>
+              Os testes rodam no próprio jogo: um roteiro em PowerShell abre o
+              State of Decay 2, aperta as teclas, tira prints e confere os textos
+              da tela com o OCR do Windows. Os mods que só trocam números (prazos
+              de missão, IA dos seguidores) são conferidos contra o valor original
+              do jogo, e os outposts só recebem ações que o jogo já tem.
+            </p>
+          </div>
+          <ol class="terminal" aria-label="Etapas do teste automático">
+            <li><span>$</span> abre o jogo</li>
+            <li><span>$</span> aperta as teclas do roteiro</li>
+            <li><span>$</span> tira um print da tela</li>
+            <li><span>$</span> lê o texto com o OCR do Windows</li>
+            <li><span>✓</span> confere com o esperado</li>
+          </ol>
+        </article>
+      </section>
+
+      <section class="secao" aria-labelledby="pipeline-titulo">
+        <header class="secao__topo">
+          <p class="rotulo">Pipeline</p>
+          <h2 id="pipeline-titulo">Do arquivo do jogo ao Nexus Mods</h2>
+        </header>
+        <ol class="pipeline">
+          <li>
+            <strong>Extrair</strong>
+            <span>O <code>build.py</code> de cada mod lê os arquivos direto dos paks do jogo.</span>
+          </li>
+          <li>
+            <strong>Editar</strong>
+            <span>Valores no UAssetGUI, P-code no <code>Art/UI/character.uasset</code> com o JPEXS FFDec, C++ no Unreal 4.13.</span>
+          </li>
+          <li>
+            <strong>Empacotar</strong>
+            <span>O repak gera um <code>.pak</code> com prefixo 999, que carrega depois dos arquivos do jogo.</span>
+          </li>
+          <li>
+            <strong>Testar</strong>
+            <span>Roteiro em PowerShell no jogo, com prints e OCR.</span>
+          </li>
+          <li>
+            <strong>Publicar</strong>
+            <span>Nexus Mods, antivírus do site e instalação pelo Vortex.</span>
+          </li>
+        </ol>
+        <p class="pipeline__nota">
+          Quando o jogo atualiza, o <code>build.py</code> refaz o mod a partir dos
+          arquivos novos, sem retrabalho manual.
         </p>
-        <div class="galeria">
-          <figure class="galeria__larga">
-            <img
-              src="https://staticdelivery.nexusmods.com/mods/2433/images/1827/1827-1796390812-2014983134.png"
-              alt="Capa do mod: State of Decay 2 Trunk Plus v1.0, com a lista 2x trunk space em todos os veículos, 2x faster refuel, 2x faster repair e trunk counter TRUNK 7/30."
-              width="1920"
-              height="1080"
-              loading="lazy"
-            />
-            <figcaption>Capa do Trunk Plus no Nexus Mods.</figcaption>
-          </figure>
-          <figure class="galeria__larga">
-            <img
-              src="https://staticdelivery.nexusmods.com/mods/2433/images/1827/1827-1796390813-167183594.png"
-              alt="Tela do porta-malas de uma caminhonete com o cabeçalho PORTA-MALAS 0/30 e, ao lado, o inventário com a mochila paginada em BACKPACK 1/2."
-              width="1340"
-              height="680"
-              loading="lazy"
-            />
-            <figcaption>Contador no cabeçalho: PORTA-MALAS 0/30, ao lado da mochila paginada.</figcaption>
-          </figure>
-        </div>
-        <ul class="cartoes">
-          <li>
-            <strong>Porta-malas ×2</strong>
-            <span
-              >Nos 53 modelos de veículo, com DLCs: cupês de 3 para 6, sedãs
-              de 4 para 8, vans de até 15 para 30, carrinho de golfe de 40
-              para 80.</span
-            >
-          </li>
-          <li>
-            <strong>Reabastecer e reparar ×2</strong>
-            <span
-              >Galão e kit de reparo de 6,6 s para 3,3 s; kit avançado de
-              1,25 s para 0,63 s. A quantidade por uso não muda.</span
-            >
-          </li>
-          <li>
-            <strong>Contador de espaços</strong>
-            <span
-              >Edição em P-code de <code>container_menu.RefreshEnd</code> na
-              interface Iggy, feita no lugar e sem recompilar, para a
-              interface continuar estável.</span
-            >
-          </li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="titulo-stack">
-        <h2 id="titulo-stack">Como foi construído</h2>
         <ul class="tags" aria-label="Ferramentas">
           <li>Unreal Engine 4 (.pak)</li>
           <li>UAssetGUI</li>
@@ -321,67 +321,30 @@
           <li>Vortex</li>
           <li>Nexus Mods</li>
         </ul>
-        <p>
-          O tamanho do porta-malas é o <code>InventorySize</code> de cada
-          definição de veículo, e a velocidade de reabastecer e reparar é o
-          <code>RefuelTime</code> e o <code>RepairTime</code> dos itens: esses
-          valores mudei com o UAssetGUI. A paginação da mochila e o contador
-          do porta-malas são edições em P-code no
-          <code>Art/UI/character.uasset</code>, feitas com o JPEXS FFDec. O
-          repak empacota tudo num <code>.pak</code> com prefixo 999, que carrega
-          depois dos arquivos do jogo e não precisa do SoD2 Mod Manager.
-        </p>
-        <p>
-          Cada mod tem um <code>build.py</code> que lê os arquivos direto dos
-          paks do jogo e refaz o mod a cada atualização. Os prazos de missão e
-          a IA dos seguidores trocam só números, conferidos contra o valor do
-          jogo; os outposts recebem ações que o jogo já tem. Para o HUD, um
-          commandlet em C++ gera o widget e o ator no editor do Unreal 4.13, e
-          o Mod Manager do SoD2 carrega o ator. Os testes rodam no jogo de
-          verdade: um roteiro em PowerShell abre o jogo, aperta as teclas, tira
-          prints e confere os textos da tela com o OCR do Windows.
-        </p>
       </section>
 
-      <section aria-labelledby="titulo-numeros">
-        <h2 id="titulo-numeros">Números</h2>
-        <!-- Os valores abaixo são a última cópia salva (8/12/2026).
-             sod2/js/nexus.js troca por os números atuais do Nexus Mods. -->
-        <p class="nexus-status" data-nexus="status" aria-live="polite">
-          Números de 8 de dezembro de 2026. Buscando os atuais no Nexus Mods…
-        </p>
-        <ul class="numeros">
-          <li><strong data-nexus="downloads-total">576</strong><span>downloads somando os quinze mods</span></li>
-          <li><strong data-nexus="views-total">2.579</strong><span>visualizações das páginas dos mods no Nexus Mods</span></li>
-          <li><strong data-nexus="endorsements-total">15</strong><span>endorsements somando os quinze mods</span></li>
-        </ul>
-        <ul class="lista">
-          <li>Publicados entre 3 e 8 de dezembro de 2026, todos para a versão 38.2 do jogo.</li>
-          <li>Todos passaram no antivírus do Nexus. Os que têm texto na tela trazem versões com os cabeçalhos em português.</li>
-          <li>Funcionam juntos: cada um mexe em arquivos diferentes do jogo.</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="titulo-comunidade">
-        <h2 id="titulo-comunidade">O que a comunidade disse</h2>
-        <p>
-          Os comentários do Backpack Plus v2 elogiaram o mod e pediram a
-          mesma melhoria para as outras mochilas. Um jogador relatou conflito
-          com o Overpowered Backpacks; outro confirmou que os dois funcionam
-          juntos quando o Backpack Plus fica acima na ordem de carregamento,
-          e que só a mochila grande ganha os 16 espaços. Na resposta aos
-          comentários, adiantei o próximo passo, um mod para os carros, que
-          virou o Trunk Plus, publicado no dia seguinte.
-        </p>
-        <p>
-          Para juntar os pedidos da comunidade num lugar só, abri um tópico no
-          fórum de State of Decay 2 do Nexus Mods. Ele convida os jogadores a
-          sugerir melhorias, apontar os mods que quebraram na última
-          atualização do jogo e publicar os próprios mods.
-        </p>
-        <div class="acoes">
+      <section class="secao" aria-labelledby="comunidade-titulo">
+        <header class="secao__topo">
+          <p class="rotulo">Comunidade</p>
+          <h2 id="comunidade-titulo">Feito ouvindo quem joga</h2>
+        </header>
+        <div class="comunidade">
+          <p>
+            Os comentários do Backpack Plus v2 elogiaram o mod e pediram a mesma
+            melhoria para as outras mochilas, o que virou a v3. Um jogador relatou
+            conflito com o Overpowered Backpacks; outro confirmou que os dois
+            funcionam juntos quando o Backpack Plus fica acima na ordem de
+            carregamento. Na resposta, adiantei um mod para os carros, e o Trunk
+            Plus saiu no dia seguinte.
+          </p>
+          <p>
+            Para juntar os pedidos num lugar só, abri um tópico no fórum de
+            State of Decay 2 do Nexus Mods: os jogadores sugerem melhorias,
+            apontam os mods que quebraram na última atualização do jogo e
+            publicam os próprios mods.
+          </p>
           <a
-            class="botao secundario"
+            class="botao botao--fantasma"
             href="https://forums.nexusmods.com/topic/13550363-sod2-community-hub-mod-ideas-broken-mods-you-miss-and-your-own-mods/"
             target="_blank"
             rel="noopener noreferrer"
@@ -389,28 +352,18 @@
           >
         </div>
       </section>
-
-      <section aria-labelledby="titulo-limites">
-        <h2 id="titulo-limites">Limites</h2>
-        <p>
-          O Backpack Plus e o Trunk Plus substituem o
-          <code>character.uasset</code>, então não funcionam com outros mods
-          que mexem na interface do inventário, e é preciso esvaziar os
-          espaços extras antes de desinstalar. O HUD Plus precisa da
-          integração do SoD2 Mod Manager. No Companion AI Plus, o comportamento
-          em combate foi ajustado por valores e ainda depende do retorno dos
-          jogadores. As funções inéditas do Outpost Overhaul (upgrades do
-          Safehouse, chamar ajuda) ficaram para uma próxima versão do Outposts
-          Plus.
-        </p>
-      </section>
     </main>
 
-    <footer>
-      <a class="voltar" href="../index.html"
-        ><span aria-hidden="true">←</span> Voltar ao portfólio</a
-      >
+    <footer class="rodape">
+      <a class="topo__voltar" href="../index.html"><span aria-hidden="true">←</span> Voltar ao portfólio</a>
+      <p>
+        State of Decay 2 é uma marca da Undead Labs e da Microsoft. Estes são mods
+        de fã, sem relação com os donos do jogo. As capas e capturas são as dos
+        próprios mods, servidas pelo Nexus Mods.
+      </p>
     </footer>
-    <script src="sod2/js/nexus.js" defer></script>
+
+    <script src="sod2/js/mods.js" defer></script>
+    <script src="sod2/js/app.js" defer></script>
   </body>
 </html>
