@@ -1,25 +1,37 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Meu Portfolio</title>
+    <meta
+      name="description"
+      content="Portfólio de Nabor N Silva: SaaS full-stack, simuladores em Next.js, estruturas de dados em Rust, paralelismo em C e mods publicados para State of Decay 2."
+    />
+    <title>Nabor N Silva · Portfólio Dev</title>
     <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon" />
     <link rel="stylesheet" href="css/style.css" />
+    <script>
+      // Aplica o tema salvo antes da página aparecer (evita piscar).
+      try {
+        if (localStorage.getItem("tema") === "escuro") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch {}
+    </script>
   </head>
   <body>
     <div class="slideshow">
       <div class="slideshowSlider" id="slide">
         <div class="slide">
-          <img src="img/FotoLinkedin_400.jpeg" alt="" />
+          <img src="img/FotoLinkedin_400.jpeg" alt="Foto de Nabor N Silva" width="400" height="400" />
         </div>
         <div class="slide">
-          <img src="img/android-chrome-512x512.png" alt="" />
+          <img src="img/logo.webp" alt="Logotipo do portfólio" width="256" height="256" />
         </div>
       </div>
     </div>
-    <button id="theme-toggle" class="theme-btn">
-      <img id="theme-icon" src="img/sun-svgrepo-com.svg" alt="Tema" />
+    <button id="theme-toggle" class="theme-btn" type="button" aria-label="Alternar tema escuro" aria-pressed="false">
+      <img id="theme-icon" src="img/sun-svgrepo-com.svg" alt="" />
     </button>
     <h1 class="title">Meu Portfolio</h1>
     <h2 class="subtitle"><sup>Dev</sup> Nabor N Silva</h2>
@@ -147,9 +159,10 @@
           <span class="botao-projeto__eyebrow">Projeto 06 · Modding · Unreal Engine 4</span>
           <span class="botao-projeto__texto">Mods State of Decay 2</span>
           <span class="botao-projeto__descricao"
-            >Backpack Plus v2 e Trunk Plus, publicados no Nexus Mods: mochila
-            de 16 espaços com inventário em páginas, porta-malas em dobro e
-            contador de espaços. Mais de 300 downloads.</span
+            >Mods publicados no Nexus Mods e feitos a partir dos arquivos do
+            jogo: inventário em páginas editando a interface em Flash, HUD do
+            veículo gerado em C++, mod menu e testes automáticos no jogo. Mais
+            de 3 mil downloads.</span
           >
           <span class="botao-projeto__acao"
             >Conhecer projeto <span aria-hidden="true">→</span></span

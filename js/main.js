@@ -1,34 +1,44 @@
-let indiceAtual = 0;
-const totalSlides = 2;
+// Página inicial: slideshow da foto e alternância de tema claro/escuro.
+// O tema fica salvo no localStorage (chave "tema") e vale para todas as
+// páginas-vitrine. O <head> de cada página já aplica a classe .dark no <html>
+// antes da página aparecer, para não piscar.
+
 const slide = document.getElementById("slide");
+const totalSlides = slide.children.length;
+const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let indiceAtual = 0;
 
 function proximoSlide() {
   indiceAtual = (indiceAtual + 1) % totalSlides;
-  
-  const deslocamento = -indiceAtual * 103;
-  slide.style.transform = `translateX(${deslocamento}%)`;
+  slide.style.transform = `translateX(${-indiceAtual * 100}%)`;
 }
 
-setInterval(proximoSlide, 3000);
+if (totalSlides > 1 && !reduzirMovimento) {
+  setInterval(proximoSlide, 3000);
+}
 
+const raiz = document.documentElement;
 const botaoTema = document.getElementById("theme-toggle");
 const iconeTema = document.getElementById("theme-icon");
 
-if (localStorage.getItem("tema") === "escuro") {
-  document.body.classList.add("dark");
-  iconeTema.src = "img/moon-stars-svgrepo-com.svg";
-} else {
-  iconeTema.src = "img/sun-svgrepo-com.svg";
+function mostrarTema() {
+  const escuro = raiz.classList.contains("dark");
+  iconeTema.src = escuro ? "img/moon-stars-svgrepo-com.svg" : "img/sun-svgrepo-com.svg";
+  botaoTema.setAttribute("aria-pressed", String(escuro));
 }
 
-botaoTema.addEventListener("click", () => {
-  document.body.classList.toggle("dark");
-  if (document.body.classList.contains("dark")) {
-    localStorage.setItem("tema", "escuro");
-    iconeTema.src = "img/moon-stars-svgrepo-com.svg";
-  } else {
-    localStorage.setItem("tema", "claro");
-    iconeTema.src = "img/sun-svgrepo-com.svg";
+function salvarTema(valor) {
+  try {
+    localStorage.setItem("tema", valor);
+  } catch {
+    // Navegação privada ou armazenamento bloqueado: o tema vale só nesta visita.
   }
-});
+}
 
+mostrarTema();
+
+botaoTema.addEventListener("click", () => {
+  const escuro = raiz.classList.toggle("dark");
+  salvarTema(escuro ? "escuro" : "claro");
+  mostrarTema();
+});

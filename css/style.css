@@ -5,16 +5,16 @@ body{
   transition: background-color .3s ease, color .3s ease;
 }
 
-body.dark {
+html.dark body {
   background: #0f172a;
   color: #e2e8f0;
 }
 
-body.dark .theme-btn {
+html.dark .theme-btn {
   background-color: #f59e0b;
 }
 
-body.dark .slideshow {
+html.dark .slideshow {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
@@ -29,15 +29,14 @@ body.dark .slideshow {
 }
 
 .slideshowSlider{
-  white-space: nowrap;
-  transition: 1s ease;
+  display: flex;
   height: 100%;
+  transition: transform 1s ease;
 }
 
 .slide{
-  display: inline-block;
+  flex: 0 0 100%;
   height: 100%;
-  width: 100%;
 }
 
 .slide img{
@@ -138,15 +137,15 @@ section.content-intro{
         linear-gradient(115deg,
             rgba(4,12,34,0.96),
             rgba(4,32,62,0.68)),
-            url("../img/calc-preview.png") center/cover no-repeat;
+            url("../img/calc-preview.webp") center/cover no-repeat;
     box-shadow:
         0 0 0 1px rgba(130,245,255,0.14) inset,
         0 0 1.5rem rgba(24,221,255,0.32),
         0 1rem 2.5rem rgba(8,20,45,0.28);
     transition:
         transform 280ms ease,
-        box-shadow 280ms ease;
-        border-color: 280ms ease;
+        box-shadow 280ms ease,
+        border-color 280ms ease;
 }
 
 /* Camada transparente */
@@ -260,6 +259,7 @@ section.content-intro{
 }
 
 @media(prefers-reduced-motion: reduce){
+    .slideshowSlider,
     .botao-projeto,
     .botao-projeto__brilho{
         transition: none;
