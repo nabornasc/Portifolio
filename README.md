@@ -95,14 +95,18 @@ O projeto possui sete experiências principais:
 6. **Página-vitrine do motorGrafico** — apresenta a ideia, os gráficos dos
    resultados, a stack, os números e os limites. O código é privado, então a
    página não tem link para ele.
-7. **Página-vitrine dos mods de State of Decay 2** — apresenta os quinze mods
-   (grade com a capa, o resumo e os downloads de cada um) e detalha o Backpack
-   Plus e o Trunk Plus, com as telas, as ferramentas, os números do Nexus Mods,
-   o retorno da comunidade e os limites, e leva às páginas dos mods e ao
-   tópico no fórum do Nexus Mods que junta os pedidos da comunidade. Os
-   downloads, as visualizações e os endorsements são buscados ao vivo no Nexus
-   Mods (CSV público de estatísticas e API GraphQL v2, sem chave); se a busca
-   falhar, a página mostra a última cópia salva e avisa.
+7. **Página-vitrine dos mods de State of Decay 2** — tem identidade visual
+   própria (sempre escura, em clima de sobrevivência) e fala com dois
+   públicos: quem joga e quem avalia o trabalho. Traz um painel com os números
+   ao vivo do Nexus Mods, o catálogo com filtro por categoria e ordenação, os
+   bastidores de quatro problemas resolvidos (inventário em páginas, contador
+   do porta-malas em P-code, HUD gerado em C++, testes no jogo com OCR), o
+   pipeline do arquivo do jogo ao Nexus Mods e o retorno da comunidade. Tudo
+   sai de um arquivo só, `projetos/sod2/js/mods.js`: publicar um mod novo é
+   acrescentar um objeto nele. Os downloads, as visualizações e os
+   endorsements são buscados ao vivo (CSV público de estatísticas e API
+   GraphQL v2, sem chave); se a busca falhar, a página mostra a última cópia
+   salva em `mods.js` e avisa.
 
 Na página inicial, cada projeto tem um cartão interativo com a imagem do próprio
 projeto como fundo, efeito de vidro e neon. O Arandu Gestão usa o cartão grande, em
@@ -111,6 +115,11 @@ Calculadora de ésteres usa a mesma versão compacta em verde-água, com descri�
 e o Navegador Web Simplificado usa a versão compacta em azul, o motorGrafico
 usa a versão compacta em âmbar e os mods de State of Decay 2 usam a versão
 compacta em verde-oliva.
+
+As vitrines do Arandu Gestão, da Calculadora de ésteres, do Navegador e do
+motorGrafico compartilham a mesma base, `css/vitrine.css`; o `style.css` de
+cada uma só troca as cores. O registro da reestruturação de dezembro de 2026
+fica em [`docs/REESTRUTURACAO_2026-12.md`](docs/REESTRUTURACAO_2026-12.md).
 
 ## Resultado atual
 
@@ -121,9 +130,9 @@ compacta em verde-oliva.
 - slideshow automático com intervalo de três segundos;
 - botão de tema claro/escuro;
 - preferência de tema salva no `localStorage`;
-- destaque visual para o projeto da calculadora;
-- botão responsivo com:
-  - imagem de fundo da calculadora;
+- cartões de acesso para cada projeto, com o Arandu Gestão em destaque;
+- cartões responsivos com:
+  - imagem de fundo do próprio projeto;
   - efeito cristalizado;
   - iluminação neon;
   - animação ao passar o mouse;
@@ -233,7 +242,8 @@ lida no celular.
 Portifolio/
 ├── index.html                         # Página inicial do portfólio
 ├── css/
-│   └── style.css                      # Estilos do portfólio
+│   ├── style.css                      # Estilos da página inicial
+│   └── vitrine.css                    # Base comum das páginas-vitrine
 ├── js/
 │   └── main.js                        # Slideshow e alternância de tema
 ├── img/                               # Imagens, ícones e recursos visuais
@@ -244,22 +254,23 @@ Portifolio/
 │   ├── navegador.html                 # Página-vitrine do Navegador Web Simplificado
 │   ├── motor.html                     # Página-vitrine do motorGrafico
 │   └── sod2.html                      # Página-vitrine dos mods de State of Decay 2
-├── projetos/arandue/css/style.css     # Estilos da vitrine (tema claro/escuro)
+├── projetos/arandue/css/style.css     # Cores da vitrine (roxo)
 ├── img/arandue/                       # Capturas de tela do Arandu Gestão
-├── projetos/calculadora-de-ester/css/style.css  # Estilos da vitrine (verde-água)
+├── projetos/calculadora-de-ester/css/style.css  # Cores da vitrine (verde-água)
 ├── img/calculadora-de-ester/          # Capturas de tela da Calculadora de ésteres
-├── projetos/navegador/css/style.css   # Estilos da vitrine (azul)
+├── projetos/navegador/css/style.css   # Cores da vitrine (azul)
 ├── img/navegador/                     # Capturas de tela do Navegador Web Simplificado
-├── projetos/motor/css/style.css       # Estilos da vitrine (âmbar)
+├── projetos/motor/css/style.css       # Cores da vitrine (âmbar)
 ├── img/motor/                         # Gráficos dos resultados do motorGrafico
-├── projetos/sod2/css/style.css        # Estilos da vitrine (verde-oliva); imagens servidas pelo Nexus Mods
-├── projetos/sod2/js/nexus.js          # Números ao vivo do Nexus Mods na vitrine dos mods
+├── projetos/sod2/css/style.css        # Identidade própria da vitrine dos mods (sempre escura)
+├── projetos/sod2/js/mods.js           # Fonte única dos mods: catálogo, categorias e última cópia dos números
+├── projetos/sod2/js/app.js            # Monta a vitrine e busca os números ao vivo no Nexus Mods
 ├── projetos/calculadora/
 │   ├── css/style.css                  # Estilos da calculadora
 │   ├── js/operacoes.js                # Operações matemáticas
 │   ├── js/script.js                   # Estado e eventos da interface
 │   └── teste-calculadora.js           # Testes do projeto
-├── docs/                              # Relatórios de avaliação da calculadora
+├── docs/                              # Relatórios da calculadora e registro da reestruturação
 ├── LICENSE                            # Licença MIT do código
 └── README.md                          # Documentação
 ```
@@ -271,9 +282,19 @@ dependências para visualizar a aplicação.
 
 ### Opção 1 — abrir diretamente
 
-Abra o arquivo `index.html` no navegador.
+Abra o arquivo `index.html` no navegador. Tudo funciona assim, inclusive a
+vitrine dos mods (os dados ficam num `.js`, não num `.json`, justamente para
+não depender de servidor).
 
-### Opção 2 — usar o Live Server
+### Opção 2 — servidor local
+
+```bash
+python -m http.server 8000
+```
+
+E abra `http://localhost:8000`.
+
+### Opção 3 — usar o Live Server
 
 No VS Code:
 
