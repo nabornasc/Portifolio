@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="motorGrafico: estudo em C17 do método de paralelismo para motores de jogo. 8 casos medidos, um mini motor com job system e grafo de tarefas, e uma comparação com o 0 A.D."
+      content="motorGrafico: estudo de paralelismo para motores de jogo, de C17 a Rust. O motor roda dentro do Godot como plugin GDExtension e simula 400 mil entidades a 60 Hz, com o mesmo resultado em qualquer número de núcleos."
     />
     <title>motorGrafico · Portfólio Nabor N Silva</title>
     <link rel="shortcut icon" href="../img/favicon.ico" type="image/x-icon" />
@@ -24,29 +24,291 @@
     >
 
     <header class="hero">
-      <p class="eyebrow">Projeto 05 · C17 · Paralelismo · em andamento</p>
+      <p class="eyebrow">Projeto 05 · C17 → Rust · Paralelismo · em andamento</p>
       <h1>motorGrafico</h1>
       <p class="lead">
-        Estudo prático, em C com pthreads, de um método para quebrar a cadeia
-        sequencial de um frame de jogo (16,6 ms a 60 FPS) sem perder
-        estabilidade nem determinismo. São 8 casos de estudo medidos, um mini
-        motor que junta as técnicas e uma comparação com um jogo real, o
-        0 A.D., medido com e sem gráficos.
+        Estudo prático de um método para quebrar a cadeia sequencial de um
+        frame de jogo (16,7 ms a 60 FPS) sem perder estabilidade nem
+        determinismo. Começou em C com pthreads, com 8 casos medidos e um mini
+        motor; o motor foi portado para Rust com o mesmo resultado, bit a bit,
+        e hoje roda dentro do Godot como plugin, usando todos os núcleos.
       </p>
 
       <div class="acoes">
         <span class="botao desativado" aria-disabled="true">Código privado</span>
       </div>
       <p class="demo-acesso">
-        O repositório é privado. Os números desta página vêm das medições de
-        5 de dezembro de 2026, num notebook com Core i3-1005G1 (2 núcleos
+        O repositório é privado. Os números mais recentes vêm do reteste de
+        14 de dezembro de 2026, num desktop com Core i5-12400 (6 núcleos
+        físicos, 12 lógicos) e GeForce GTX 1650. A primeira fase, mais abaixo,
+        foi medida em 5 de dezembro num notebook com Core i3-1005G1 (2 núcleos
         físicos, 4 lógicos).
       </p>
     </header>
 
     <main>
-      <section aria-labelledby="titulo-resultados">
-        <h2 id="titulo-resultados">Resultados</h2>
+      <section aria-labelledby="titulo-godot">
+        <h2 id="titulo-godot">O motor dentro do Godot</h2>
+        <p>
+          O Godot 4.8 roda a lógica do jogo na thread principal. O plugin
+          (GDExtension em Rust) coloca a simulação do motor num nó da cena e a
+          espalha por todos os núcleos com o job system. Na mesma cena, a mesma
+          lógica cabe em 60 Hz com cerca de 10 mil entidades em GDScript e
+          25 mil com o <code>WorkerThreadPool</code> do Godot. Com o plugin, o
+          limite era de 200 mil; depois de cortar o custo do desenho, passou a
+          400 mil.
+        </p>
+        <ul class="numeros">
+          <li><strong>400 mil</strong><span>entidades a 60 Hz dentro do Godot: quadro de 22,5 para 13,4 ms (p99 15,0), com janela e 11 executores</span></li>
+          <li><strong>−95%</strong><span>no desenho por frame com 400 mil entidades, de 9,43 para 0,44 ms</span></li>
+          <li><strong>3,38×</strong><span>simulação mais rápida com 12 executores do que com 1, com 200 mil entidades</span></li>
+        </ul>
+
+        <div class="graficos">
+          <figure class="grafico grafico--largo">
+            <figcaption class="grafico__titulo">Quadro inteiro no Godot, com janela (ms)</figcaption>
+            <ul class="legenda">
+              <li class="antes">Antes: transformação inteira (direto)</li>
+              <li>Depois: só a posição, em textura float16</li>
+              <li class="limite">16,7 ms (60 Hz)</li>
+            </ul>
+            <div
+              class="barras"
+              role="img"
+              aria-label="Quadro com janela e 11 executores. 100 mil entidades: 6,95 ms antes e depois. 200 mil: 11,2 ms antes e 6,95 ms depois. 400 mil: 22,5 ms antes, acima do limite de 16,7 ms, e 13,4 ms depois, dentro do limite."
+            >
+              <div class="barras__grupo" aria-hidden="true">
+                <span class="barras__rotulo">100 mil</span>
+                <span class="barras__trilho" data-limite style="--limite: 52.2%"><span class="barra barra--antes" style="--v: 21.7%"></span>6,95</span>
+                <span class="barras__trilho" data-limite style="--limite: 52.2%"><span class="barra" style="--v: 21.7%"></span>6,95</span>
+              </div>
+              <div class="barras__grupo" aria-hidden="true">
+                <span class="barras__rotulo">200 mil</span>
+                <span class="barras__trilho" data-limite style="--limite: 52.2%"><span class="barra barra--antes" style="--v: 34.9%"></span>11,2</span>
+                <span class="barras__trilho" data-limite style="--limite: 52.2%"><span class="barra" style="--v: 21.7%"></span>6,95</span>
+              </div>
+              <div class="barras__grupo" aria-hidden="true">
+                <span class="barras__rotulo">400 mil</span>
+                <span class="barras__trilho" data-limite style="--limite: 52.2%"><span class="barra barra--antes" style="--v: 70.4%"></span>22,5</span>
+                <span class="barras__trilho" data-limite style="--limite: 52.2%"><span class="barra" style="--v: 41.8%"></span>13,4</span>
+              </div>
+            </div>
+            <p class="grafico__nota">
+              11 executores, mediana de 3 repetições de 600 frames. O quadro
+              não desce de ~6,9 ms porque o Godot segue a taxa do monitor
+              (143 Hz). Com 5 executores e 400 mil, o quadro cai de 29,3 para
+              20,1 ms.
+            </p>
+          </figure>
+
+          <figure class="grafico">
+            <figcaption class="grafico__titulo">Desenho por frame, por modo (ms)</figcaption>
+            <ul class="legenda">
+              <li>400 mil entidades, com janela, 11 executores</li>
+            </ul>
+            <div
+              class="barras"
+              role="img"
+              aria-label="Desenho por frame com 400 mil entidades: direto 9,43 ms, direto com AABB fixo 2,01 ms, textura float32 0,80 ms e textura float16 0,44 ms."
+            >
+              <div class="barras__grupo barras__grupo--simples" aria-hidden="true">
+                <span class="barras__rotulo">direto</span>
+                <span class="barras__trilho"><span class="barra barra--antes" style="--v: 78.6%"></span>9,43</span>
+              </div>
+              <div class="barras__grupo barras__grupo--simples" aria-hidden="true">
+                <span class="barras__rotulo">+ AABB fixo</span>
+                <span class="barras__trilho"><span class="barra" style="--v: 16.7%"></span>2,01</span>
+              </div>
+              <div class="barras__grupo barras__grupo--simples" aria-hidden="true">
+                <span class="barras__rotulo">textura</span>
+                <span class="barras__trilho"><span class="barra" style="--v: 6.6%"></span>0,80</span>
+              </div>
+              <div class="barras__grupo barras__grupo--simples" aria-hidden="true">
+                <span class="barras__rotulo">textura-meia</span>
+                <span class="barras__trilho"><span class="barra" style="--v: 3.7%"></span>0,44</span>
+              </div>
+            </div>
+            <p class="grafico__nota">
+              Direto: 48 bytes por entidade (Transform3D). Textura: só a
+              posição, 16 bytes em float32 ou 8 em float16 (meia).
+            </p>
+          </figure>
+
+          <figure class="grafico">
+            <figcaption class="grafico__titulo">Aceleração do motor por executores</figcaption>
+            <ul class="legenda">
+              <li>200 mil entidades, simulação média, sobre 1 executor</li>
+            </ul>
+            <div
+              role="img"
+              aria-label="Aceleração com 200 mil entidades: 1 executor 1,00×, 2 executores 1,08×, 3 1,45×, 4 2,02×, 5 2,18×, 6 2,27×, 8 2,64×, 10 2,96× e 12 3,38×."
+            >
+              <ul class="colunas" aria-hidden="true">
+                <li><span class="colunas__valor">1,00</span><span class="coluna" style="--v: 25%"></span></li>
+                <li><span class="colunas__valor">1,08</span><span class="coluna" style="--v: 27%"></span></li>
+                <li><span class="colunas__valor">1,45</span><span class="coluna" style="--v: 36.3%"></span></li>
+                <li><span class="colunas__valor">2,02</span><span class="coluna" style="--v: 50.5%"></span></li>
+                <li><span class="colunas__valor">2,18</span><span class="coluna" style="--v: 54.5%"></span></li>
+                <li><span class="colunas__valor">2,27</span><span class="coluna" style="--v: 56.8%"></span></li>
+                <li><span class="colunas__valor">2,64</span><span class="coluna" style="--v: 66%"></span></li>
+                <li><span class="colunas__valor">2,96</span><span class="coluna" style="--v: 74%"></span></li>
+                <li><span class="colunas__valor">3,38</span><span class="coluna" style="--v: 84.5%"></span></li>
+              </ul>
+              <ul class="colunas__eixo" aria-hidden="true">
+                <li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>8</li><li>10</li><li>12</li>
+              </ul>
+            </div>
+            <p class="grafico__nota">
+              Executores no eixo de baixo. De 19,8 ms com 1 executor para
+              5,85 ms com 12; os núcleos lógicos (SMT) ainda rendem: de 6 para
+              12, −33%.
+            </p>
+          </figure>
+        </div>
+
+        <div class="galeria">
+          <figure>
+            <img
+              src="../img/motor/godot-direto.webp"
+              alt="Captura do Godot: 100 mil caixas cinza pequenas formando um bloco em perspectiva sobre fundo cinza-escuro, desenhadas com a transformação inteira de cada caixa."
+              width="480"
+              height="400"
+              loading="lazy"
+            />
+            <figcaption>Modo direto: o plugin envia a transformação inteira de cada uma das 100 mil caixas.</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="../img/motor/godot-textura.webp"
+              alt="A mesma captura do Godot no modo textura: o mesmo bloco de 100 mil caixas cinza, idêntico ao do modo direto."
+              width="480"
+              height="400"
+              loading="lazy"
+            />
+            <figcaption>Modo textura: só a posição, lida pelo shader. 0 pixels diferentes do modo direto; em float16, 0,16%.</figcaption>
+          </figure>
+        </div>
+
+        <ul class="lista">
+          <li>O maior custo do desenho não era o volume de dados: a cada envio, o Godot recalculava o AABB (a caixa que envolve todas as instâncias) do MultiMesh, uma instância por vez, na thread principal. Com um AABB fixo, que cobre o mundo, o envio caiu de 4,2 para 0,6 ms com 200 mil entidades (cerca de −85%), sem mudar nada no plugin.</li>
+          <li>No modo textura, as transformações do MultiMesh ficam fixas e cada frame escreve só a posição numa textura que o shader de vértice lê pelo número da instância: 16 ou 8 bytes por entidade, em vez de 48.</li>
+          <li>Antes disso, o buffer passou a ser preenchido direto no array do Godot, em paralelo, sem a cópia numa thread só que custava 2,3 ms com 200 mil entidades.</li>
+          <li>Com 11 executores (núcleos lógicos menos 1) em vez de 5 (núcleos físicos menos 1), a simulação dentro do Godot fica 35% a 37% mais rápida. Os 11 viraram o padrão do plugin.</li>
+          <li>O hash do mundo é o mesmo em todas as execuções com as mesmas entidades: de 1 a 12 executores, nos 4 modos de desenho, com e sem janela.</li>
+          <li>O reteste é autônomo: scripts compilam, rodam os testes, preparam a máquina (serviços parados, plano Alto desempenho), fazem as 202 medições, comparam as capturas, gravam o CSV e restauram os serviços no fim. As 202 execuções terminaram sem falha.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="titulo-problema">
+        <h2 id="titulo-problema">A ideia</h2>
+        <p>
+          Num jogo, simulação, IA, animação e render costumam rodar um depois
+          do outro na mesma thread. Somar núcleos não ajuda enquanto essa
+          cadeia continua sequencial. O projeto parte do meu guia de estudo
+          <em>Método de Paralelismo para Motores de Jogo</em> e prova cada
+          passo com um programa medível: primeiro cada técnica isolada, depois
+          todas juntas num motor, a comparação com um jogo de verdade e, por
+          fim, o motor rodando dentro de um motor de jogo pronto, o Godot.
+        </p>
+      </section>
+
+      <section aria-labelledby="titulo-funcionalidades">
+        <h2 id="titulo-funcionalidades">O que o projeto faz</h2>
+        <ul class="cartoes">
+          <li>
+            <strong>8 casos de estudo</strong>
+            <span
+              >Pipeline simulação ∥ render, lei de Amdahl, posse de dados,
+              command buffers, work stealing, layout de memória, topologia da
+              CPU e determinismo, cada um com números.</span
+            >
+          </li>
+          <li>
+            <strong>Mini motor</strong>
+            <span
+              >ECS em SoA, job system com work stealing, grafo de tarefas por
+              máscaras de acesso, comandos por chunk com junção em ordem fixa e
+              profiler com média, p99 e máximo.</span
+            >
+          </li>
+          <li>
+            <strong>Porte para Rust</strong>
+            <span
+              >Os mesmos módulos e a mesma ordem das contas em ponto flutuante:
+              o hash do mundo é o do C, bit a bit, e o desempenho fica igual.
+              Todo código novo agora é em Rust.</span
+            >
+          </li>
+          <li>
+            <strong>Plugin para o Godot</strong>
+            <span
+              >Um GDExtension com o nó <code>MotorSimulacao</code>: cria o
+              mundo, avança um frame e desenha as entidades num MultiMesh, com o
+              job system nascendo na thread principal do Godot.</span
+            >
+          </li>
+          <li>
+            <strong>Determinismo</strong>
+            <span
+              >O hash do mundo não muda com o número de executores, o modo de
+              desenho ou a janela: o paralelismo não muda o resultado da
+              simulação.</span
+            >
+          </li>
+          <li>
+            <strong>Baseline do 0 A.D.</strong>
+            <span
+              >Replay fixo de uma partida entre 4 IAs, medido sem gráficos
+              (profiler do jogo e CPU por thread) e com gráficos (MangoHud em
+              Vulkan, frame a frame).</span
+            >
+          </li>
+          <li>
+            <strong>Medição reproduzível</strong>
+            <span
+              >Os scripts gravam o ambiente, repetem cada medição e usam a
+              mediana. No Windows, um reteste, que pode ser agendado, refaz tudo sozinho e
+              confere hashes e capturas.</span
+            >
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="titulo-stack">
+        <h2 id="titulo-stack">Como foi construído</h2>
+        <ul class="tags" aria-label="Tecnologias">
+          <li>Rust</li>
+          <li>C17</li>
+          <li>pthreads</li>
+          <li>Godot 4.8</li>
+          <li>GDExtension (godot-rust)</li>
+          <li>Shaders do Godot</li>
+          <li>wgpu + Vulkan</li>
+          <li>MSVC</li>
+          <li>CMake + Ninja</li>
+          <li>ThreadSanitizer</li>
+          <li>CLion</li>
+          <li>PowerShell</li>
+          <li>Bash + shellcheck</li>
+          <li>Python</li>
+          <li>MangoHud</li>
+          <li>0 A.D. 0.28</li>
+        </ul>
+        <p>
+          Cada caso é um executável que imprime suas próprias medições. O motor
+          é uma biblioteca com testes, em C e em Rust, e o plugin é compilado e
+          instalado no projeto do Godot por um script. Os scripts de medição
+          rodam tudo em sequência e guardam a saída crua de cada execução, um
+          CSV com as medianas e um resumo com a verificação.
+        </p>
+      </section>
+
+      <section aria-labelledby="titulo-fase1">
+        <h2 id="titulo-fase1">Primeira fase: C17 num notebook de 2 núcleos</h2>
+        <p>
+          Os resultados de 5 de dezembro de 2026, no Core i3-1005G1, antes do
+          porte para Rust e do plugin.
+        </p>
         <div class="galeria">
           <figure class="galeria__larga">
             <img
@@ -71,85 +333,8 @@
         </div>
       </section>
 
-      <section aria-labelledby="titulo-problema">
-        <h2 id="titulo-problema">A ideia</h2>
-        <p>
-          Num jogo, simulação, IA, animação e render costumam rodar um depois
-          do outro na mesma thread. Somar núcleos não ajuda enquanto essa
-          cadeia continua sequencial. O projeto parte do meu guia de estudo
-          <em>Método de Paralelismo para Motores de Jogo</em> e prova cada
-          passo com um programa medível: primeiro cada técnica isolada, depois
-          todas juntas num motor, e por fim a comparação com um jogo de verdade.
-        </p>
-      </section>
-
-      <section aria-labelledby="titulo-funcionalidades">
-        <h2 id="titulo-funcionalidades">O que o projeto faz</h2>
-        <ul class="cartoes">
-          <li>
-            <strong>8 casos de estudo</strong>
-            <span
-              >Pipeline simulação ∥ render, lei de Amdahl, posse de dados,
-              command buffers, work stealing, layout de memória, topologia da
-              CPU e determinismo, cada um com números.</span
-            >
-          </li>
-          <li>
-            <strong>Mini motor</strong>
-            <span
-              >ECS em SoA, job system com work stealing, grafo de tarefas por
-              máscaras de acesso, comandos por chunk com junção em ordem fixa e
-              profiler com média, p99 e máximo.</span
-            >
-          </li>
-          <li>
-            <strong>Determinismo</strong>
-            <span
-              >O hash do mundo é o mesmo com 1, 2 e 4 executores: o
-              paralelismo não muda o resultado da simulação.</span
-            >
-          </li>
-          <li>
-            <strong>Baseline do 0 A.D.</strong>
-            <span
-              >Replay fixo de uma partida entre 4 IAs, medido sem gráficos
-              (profiler do jogo e CPU por thread) e com gráficos (MangoHud em
-              Vulkan, frame a frame).</span
-            >
-          </li>
-          <li>
-            <strong>Medição reproduzível</strong>
-            <span
-              >Scripts gravam o ambiente de cada execução, repetem as medições
-              e usam a mediana. Um único comando refaz a rodada em outro PC.</span
-            >
-          </li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="titulo-stack">
-        <h2 id="titulo-stack">Como foi construído</h2>
-        <ul class="tags" aria-label="Tecnologias">
-          <li>C17</li>
-          <li>pthreads</li>
-          <li>CMake + Ninja</li>
-          <li>ThreadSanitizer</li>
-          <li>CLion</li>
-          <li>Bash + shellcheck</li>
-          <li>Python</li>
-          <li>MangoHud + Vulkan</li>
-          <li>0 A.D. 0.28</li>
-        </ul>
-        <p>
-          Cada caso é um executável que imprime suas próprias medições. O motor
-          é uma biblioteca com testes, e os scripts de medição rodam tudo em
-          sequência, com Release e ThreadSanitizer, guardando os logs de cada
-          execução.
-        </p>
-      </section>
-
       <section aria-labelledby="titulo-qualidade">
-        <h2 id="titulo-qualidade">Números</h2>
+        <h2 id="titulo-qualidade">Números da primeira fase</h2>
         <ul class="numeros">
           <li><strong>2,2×</strong><span>simulação mais rápida com 4 executores do que com 1, com 100 mil e 200 mil entidades</span></li>
           <li><strong>−49%</strong><span>no p99 da simulação com 200 mil entidades, de 33,0 para 16,9 ms</span></li>
@@ -167,11 +352,16 @@
       <section aria-labelledby="titulo-limites">
         <h2 id="titulo-limites">Limites</h2>
         <p>
-          O motor usa carga sintética de CPU e ainda não roda o 0 A.D.: as
-          duas comparações mostram o mesmo problema por lados diferentes, mas
-          não medem o mesmo trabalho. Tudo foi medido em 2 núcleos físicos. O
-          próximo passo é portar uma parte do jogo, como o movimento das
-          unidades, para o job system.
+          A carga continua sintética: o plugin roda a simulação do próprio
+          motor (caixas com física, IA, animação e combate), não a lógica de um
+          jogo publicado, e o 0 A.D. ainda não foi portado para o job system.
+          O plugin paraleliza a lógica do jogo, não o servidor de física do
+          Godot. O modo textura pede um shader próprio, e a versão em float16
+          perde um pouco de precisão longe da origem. Tudo foi medido numa
+          máquina de 6 núcleos sem E-cores; processadores híbridos e com 24
+          threads ou mais ainda não foram testados. O próximo passo é medir
+          jogos reais lado a lado com o motor: quantos núcleos usam e quantos
+          estão disponíveis.
         </p>
       </section>
     </main>

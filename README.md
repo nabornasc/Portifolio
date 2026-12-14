@@ -25,11 +25,17 @@ apresentados nele:
   numa árvore binária de busca, com uma janela que desenha as estruturas. Feito
   em C com raylib e portado para Rust com egui; o código fica em
   [nabornasc/navegador-rs](https://github.com/nabornasc/navegador-rs).
-- **motorGrafico** *(projeto 05, em andamento)* — estudo em C17 com pthreads de
-  um método para paralelizar o frame de um jogo sem perder estabilidade nem
-  determinismo: 8 casos de estudo medidos, um mini motor (ECS, job system com
-  work stealing, grafo de tarefas) que fica 2,2× mais rápido com 4 executores,
-  e a comparação com o 0 A.D., medido com e sem gráficos. O código é privado.
+- **motorGrafico** *(projeto 05, em andamento)* — estudo de um método para
+  paralelizar o frame de um jogo sem perder estabilidade nem determinismo.
+  Começou em C17 com pthreads: 8 casos de estudo medidos, um mini motor (ECS,
+  job system com work stealing, grafo de tarefas) 2,2× mais rápido com 4
+  executores num notebook de 2 núcleos, e a comparação com o 0 A.D., medido com
+  e sem gráficos. Depois o motor foi portado para Rust (mesmo hash do mundo do
+  C, bit a bit) e virou um plugin GDExtension para o Godot 4.8: num i5-12400
+  com GTX 1650, 400 mil entidades cabem em 60 Hz dentro do Godot (quadro de
+  22,5 para 13,4 ms), o desenho por frame cai de 9,43 para 0,44 ms mandando só
+  a posição numa textura e fixando o AABB do MultiMesh, e a simulação fica
+  3,38× mais rápida com 12 executores. O código é privado.
 - **Mods State of Decay 2** *(projeto 06)* — quinze mods publicados no
   [Nexus Mods](https://www.nexusmods.com/profile/nabornasc/mods), todos para a
   versão 38.2 e feitos a partir dos arquivos do próprio jogo:
@@ -92,9 +98,12 @@ O projeto possui sete experiências principais:
 5. **Página-vitrine do Navegador Web Simplificado** — apresenta as telas, as
    estruturas de dados, a stack e os testes. É um aplicativo de computador,
    então a página leva ao código em Rust e à versão original em C.
-6. **Página-vitrine do motorGrafico** — apresenta a ideia, os gráficos dos
-   resultados, a stack, os números e os limites. O código é privado, então a
-   página não tem link para ele.
+6. **Página-vitrine do motorGrafico** — abre com os resultados mais recentes
+   (o motor em Rust dentro do Godot: números, três gráficos de barras feitos em
+   HTML e CSS, que seguem o tema, e as capturas dos modos de desenho), depois a
+   ideia, o que o projeto faz, a stack, a primeira fase em C17 (gráficos e
+   números) e os limites. O código é privado, então a página não tem link para
+   ele.
 7. **Página-vitrine dos mods de State of Decay 2** — tem identidade visual
    própria (sempre escura, em clima de sobrevivência) e fala com dois
    públicos: quem joga e quem avalia o trabalho. Traz um painel com os números
@@ -260,8 +269,8 @@ Portifolio/
 ├── img/calculadora-de-ester/          # Capturas de tela da Calculadora de ésteres
 ├── projetos/navegador/css/style.css   # Cores da vitrine (azul)
 ├── img/navegador/                     # Capturas de tela do Navegador Web Simplificado
-├── projetos/motor/css/style.css       # Cores da vitrine (âmbar)
-├── img/motor/                         # Gráficos dos resultados do motorGrafico
+├── projetos/motor/css/style.css       # Cores da vitrine (âmbar) e gráficos de barras
+├── img/motor/                         # Gráficos e capturas do Godot do motorGrafico
 ├── projetos/sod2/css/style.css        # Identidade própria da vitrine dos mods (sempre escura)
 ├── projetos/sod2/js/mods.js           # Fonte única dos mods: catálogo, categorias e última cópia dos números
 ├── projetos/sod2/js/app.js            # Monta a vitrine e busca os números ao vivo no Nexus Mods

@@ -1,4 +1,4 @@
-/* Cores da vitrine do motorGrafico (âmbar dos gráficos do projeto). A base fica em css/vitrine.css. */
+/* Cores da vitrine do motorGrafico (âmbar dos gráficos do projeto) e os gráficos de barras do reteste. A base fica em css/vitrine.css. */
 
 :root {
   --destaque: #b45309;
@@ -15,4 +15,196 @@
   --destaque: #fbbf24;
   --destaque-claro: #4a2f0c;
   --neon: rgba(251, 191, 36, 0.45);
+}
+
+/* Gráficos de barras do reteste (HTML + CSS, sem imagem): seguem o tema pelos
+   tokens. --v é o comprimento da barra em % da escala do gráfico. */
+
+.graficos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin: 0 0 1.2rem;
+}
+
+.grafico {
+  margin: 0;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--borda);
+  border-radius: 0.9rem;
+  background: var(--cartao);
+  min-width: 0;
+}
+
+.grafico--largo {
+  grid-column: 1 / -1;
+}
+
+.grafico__titulo {
+  margin: 0 0 0.2rem;
+  font-weight: 700;
+}
+
+.grafico__nota {
+  margin: 0.8rem 0 0;
+  color: var(--suave);
+  font-size: 0.85rem;
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin: 0 0 0.8rem;
+  padding: 0;
+  list-style: none;
+  color: var(--suave);
+  font-size: 0.8rem;
+}
+
+.legenda li::before {
+  content: "";
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.35rem;
+  border-radius: 0.2rem;
+  vertical-align: -0.1rem;
+  background: var(--destaque);
+}
+
+.legenda .antes::before {
+  background: var(--suave);
+  opacity: 0.55;
+}
+
+.legenda .limite::before {
+  height: 0;
+  border-top: 2px dashed var(--texto);
+  border-radius: 0;
+  vertical-align: 0.2rem;
+}
+
+/* Barras horizontais */
+
+.barras {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.barras__grupo {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+}
+
+.barras__rotulo {
+  grid-row: span 2;
+  color: var(--suave);
+  font-size: 0.85rem;
+  line-height: 1.25;
+}
+
+.barras__grupo--simples .barras__rotulo {
+  grid-row: auto;
+}
+
+.barras__trilho {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 1.15rem;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.barras__trilho[data-limite]::after {
+  content: "";
+  position: absolute;
+  top: -0.2rem;
+  bottom: -0.2rem;
+  left: var(--limite);
+  border-left: 2px dashed var(--texto);
+  opacity: 0.7;
+}
+
+.barra {
+  flex: none;
+  width: var(--v);
+  min-width: 2px;
+  height: 0.9rem;
+  border-radius: 0 0.25rem 0.25rem 0;
+  background: var(--destaque);
+}
+
+.barra--antes {
+  background: var(--suave);
+  opacity: 0.55;
+}
+
+/* Colunas (aceleração por executores) */
+
+.colunas {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.35rem;
+  height: 11rem;
+  margin: 0;
+  padding: 0 0 0.2rem;
+  border-bottom: 1px solid var(--borda);
+  list-style: none;
+}
+
+.colunas li {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.colunas .coluna {
+  width: 100%;
+  max-width: 2.6rem;
+  height: var(--v);
+  border-radius: 0.25rem 0.25rem 0 0;
+  background: var(--destaque);
+}
+
+.colunas__valor {
+  color: var(--texto);
+  white-space: nowrap;
+}
+
+.colunas__eixo {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0.3rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--suave);
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+.colunas__eixo li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .graficos {
+    grid-template-columns: 1fr;
+  }
+
+  .colunas__valor {
+    font-size: 0.62rem;
+  }
 }
