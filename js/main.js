@@ -25,6 +25,7 @@ function mostrarTema() {
   const escuro = raiz.classList.contains("dark");
   iconeTema.src = escuro ? "img/moon-stars-svgrepo-com.svg" : "img/sun-svgrepo-com.svg";
   botaoTema.setAttribute("aria-pressed", String(escuro));
+  botaoTema.setAttribute("aria-label", escuro ? "Ativar tema claro" : "Ativar tema escuro");
 }
 
 function salvarTema(valor) {

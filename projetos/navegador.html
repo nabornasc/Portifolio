@@ -7,6 +7,27 @@
       name="description"
       content="Navegador Web Simplificado: projeto final de Estrutura de Dados em Rust, com pilhas para voltar e avançar, lista encadeada para o histórico e árvore binária de busca para os favoritos."
     />
+    <meta name="author" content="Nabor N Silva" />
+    <meta name="theme-color" content="#3465a4" />
+    <link rel="canonical" href="https://nabornasc.github.io/Portifolio/projetos/navegador.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Nabor N Silva · Portfólio" />
+    <meta property="og:title" content="Navegador Web Simplificado · Nabor N Silva" />
+    <meta
+      property="og:description"
+      content="Navegador Web Simplificado: pilhas, lista encadeada e árvore binária de busca em Rust e C."
+    />
+    <meta property="og:url" content="https://nabornasc.github.io/Portifolio/projetos/navegador.html" />
+    <meta property="og:image" content="https://nabornasc.github.io/Portifolio/img/og/navegador.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Janela do Navegador Web Simplificado desenhando as pilhas e a árvore de favoritos."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>Navegador Web Simplificado · Portfólio Nabor N Silva</title>
     <link rel="shortcut icon" href="../img/favicon.ico" type="image/x-icon" />
     <link rel="stylesheet" href="../css/vitrine.css" />
@@ -19,9 +40,20 @@
     </script>
   </head>
   <body>
-    <a class="voltar" href="../index.html"
-      ><span aria-hidden="true">←</span> Voltar ao portfólio</a
-    >
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <nav class="topo" aria-label="Navegação">
+      <a class="topo__voltar" href="../index.html"
+        ><span aria-hidden="true">←</span> Portfólio</a
+      >
+      <a
+        href="https://github.com/nabornasc/navegador-rs"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Ver código <span aria-hidden="true">→</span
+        ><span class="visualmente-oculto"> (abre em nova aba)</span></a
+      >
+    </nav>
 
     <header class="hero">
       <p class="eyebrow">Projeto 04 · Rust · Estrutura de Dados · concluído</p>
@@ -49,12 +81,12 @@
       </p>
     </header>
 
-    <main>
+    <main id="conteudo">
       <section aria-labelledby="titulo-telas">
         <h2 id="titulo-telas">Telas</h2>
         <div class="galeria">
           <figure class="galeria__larga">
-            <img
+            <img decoding="async"
               src="../img/navegador/pilhas.webp"
               alt="Janela do navegador com a pilha Voltar com três páginas, a página atual stackoverflow.com e a pilha Avançar com youtube.com. Na lateral, os favoritos em ordem alfabética e o histórico numerado."
               width="1102"
@@ -64,7 +96,7 @@
             <figcaption>Aba Pilhas: ao voltar, a página atual passa para a pilha Avançar. Na lateral, favoritos (árvore) e histórico (lista).</figcaption>
           </figure>
           <figure class="galeria__larga">
-            <img
+            <img decoding="async"
               src="../img/navegador/arvore.webp"
               alt="Aba Árvore desenhando os sete favoritos numa árvore binária de busca, com Moodle UFR na raiz, Github e Upwork no segundo nível e Beecrowd, Kaggle, Stack Overflow e YouTube nas folhas."
               width="1102"

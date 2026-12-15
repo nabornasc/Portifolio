@@ -7,6 +7,27 @@
       name="description"
       content="motorGrafico: estudo de paralelismo para motores de jogo, de C17 a Rust. O motor roda dentro do Godot como plugin GDExtension e simula 400 mil entidades a 60 Hz, com o mesmo resultado em qualquer número de núcleos."
     />
+    <meta name="author" content="Nabor N Silva" />
+    <meta name="theme-color" content="#b45309" />
+    <link rel="canonical" href="https://nabornasc.github.io/Portifolio/projetos/motor.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Nabor N Silva · Portfólio" />
+    <meta property="og:title" content="motorGrafico · Nabor N Silva" />
+    <meta
+      property="og:description"
+      content="motorGrafico: paralelismo para motores de jogo, de C17 a Rust e plugin GDExtension para o Godot."
+    />
+    <meta property="og:url" content="https://nabornasc.github.io/Portifolio/projetos/motor.html" />
+    <meta property="og:image" content="https://nabornasc.github.io/Portifolio/img/og/motor.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Gráfico de ganho de desempenho do motorGrafico com 2 e 4 executores."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>motorGrafico · Portfólio Nabor N Silva</title>
     <link rel="shortcut icon" href="../img/favicon.ico" type="image/x-icon" />
     <link rel="stylesheet" href="../css/vitrine.css" />
@@ -19,9 +40,16 @@
     </script>
   </head>
   <body>
-    <a class="voltar" href="../index.html"
-      ><span aria-hidden="true">←</span> Voltar ao portfólio</a
-    >
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <nav class="topo" aria-label="Navegação">
+      <a class="topo__voltar" href="../index.html"
+        ><span aria-hidden="true">←</span> Portfólio</a
+      >
+      <a href="#titulo-godot"
+        >Ver resultados <span aria-hidden="true">↓</span></a
+      >
+    </nav>
 
     <header class="hero">
       <p class="eyebrow">Projeto 05 · C17 → Rust · Paralelismo · em andamento</p>
@@ -46,7 +74,7 @@
       </p>
     </header>
 
-    <main>
+    <main id="conteudo">
       <section aria-labelledby="titulo-godot">
         <h2 id="titulo-godot">O motor dentro do Godot</h2>
         <p>
@@ -168,7 +196,7 @@
 
         <div class="galeria">
           <figure>
-            <img
+            <img decoding="async"
               src="../img/motor/godot-direto.webp"
               alt="Captura do Godot: 100 mil caixas cinza pequenas formando um bloco em perspectiva sobre fundo cinza-escuro, desenhadas com a transformação inteira de cada caixa."
               width="480"
@@ -178,7 +206,7 @@
             <figcaption>Modo direto: o plugin envia a transformação inteira de cada uma das 100 mil caixas.</figcaption>
           </figure>
           <figure>
-            <img
+            <img decoding="async"
               src="../img/motor/godot-textura.webp"
               alt="A mesma captura do Godot no modo textura: o mesmo bloco de 100 mil caixas cinza, idêntico ao do modo direto."
               width="480"
@@ -311,7 +339,7 @@
         </p>
         <div class="galeria">
           <figure class="galeria__larga">
-            <img
+            <img decoding="async"
               src="../img/motor/ganho.webp"
               alt="Gráfico de barras: com 2 executores a simulação fica de 1,72 a 1,82 vezes mais rápida e com 4 executores de 2,07 a 2,38 vezes, de 10 mil a 200 mil entidades, acima do teto de Amdahl de 1,66. Ao lado, com 200 mil entidades, os prazos de 60 Hz perdidos caem de 300 com 1 executor para 235 com 2 e 12 com 4."
               width="1102"
@@ -321,7 +349,7 @@
             <figcaption>Mini motor: ganho de 2,2× com 4 executores e, com 200 mil entidades, 12 prazos de 60 Hz perdidos em 300 frames, contra 300 com 1 executor.</figcaption>
           </figure>
           <figure class="galeria__larga">
-            <img
+            <img decoding="async"
               src="../img/motor/jogo.webp"
               alt="Gráfico de barras do FPS médio do 0 A.D. com gráficos em cada trecho de 10 minutos da partida: 50,4, 46,7, 41,4, 34,7, 40,0 e 42,5, todos abaixo da linha de 60 FPS."
               width="1102"

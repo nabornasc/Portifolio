@@ -10,6 +10,74 @@ html.dark body {
   color: #e2e8f0;
 }
 
+/* Atalho de acessibilidade: só aparece quando recebe foco pelo teclado. */
+.pular {
+  position: absolute;
+  z-index: 100;
+  top: -4rem;
+  left: 1rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.5rem;
+  background: #6d28d9;
+  color: #ffffff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pular:focus {
+  top: 0.75rem;
+}
+
+.pular:focus-visible {
+  outline: 3px solid #0f172a;
+  outline-offset: 3px;
+}
+
+html.dark .pular:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Rodapé enxuto da página inicial. */
+.rodape {
+  width: min(100% - 2rem, 42rem);
+  margin: 2.5rem auto 0;
+  padding: 1.5rem 0 2.5rem;
+  border-top: 1px solid #e2e8f0;
+  color: #475569;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.rodape p {
+  margin: 0;
+}
+
+.rodape a {
+  color: #6d28d9;
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.rodape a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.rodape a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+html.dark .rodape {
+  border-color: #26324d;
+  color: #a5b4c8;
+}
+
+html.dark .rodape a {
+  color: #c4b2ff;
+}
+
 html.dark .theme-btn {
   background-color: #f59e0b;
 }
