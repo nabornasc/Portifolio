@@ -3,6 +3,8 @@
 > Um portfólio em construção, feito para transformar aprendizado em projetos
 > reais — com código, criatividade e um toque de neon. ✨
 
+**Site publicado:** [nabornasc.github.io/Portifolio](https://nabornasc.github.io/Portifolio/)
+
 Este repositório reúne a evolução do meu portfólio pessoal e os projetos
 apresentados nele:
 
@@ -129,6 +131,10 @@ As vitrines do Arandu Gestão, da Calculadora de ésteres, do Navegador e do
 motorGrafico compartilham a mesma base, `css/vitrine.css`; o `style.css` de
 cada uma só troca as cores. O registro da reestruturação de dezembro de 2026
 fica em [`docs/REESTRUTURACAO_2026-12.md`](docs/REESTRUTURACAO_2026-12.md).
+A revisão das vitrines e da página inicial feita em 15/12/2026 está em
+[`docs/VITRINES_2026-12.md`](docs/VITRINES_2026-12.md), e as correções
+propostas para a calculadora estão em
+[`docs/CALCULADORA_AJUSTES_2026-12.md`](docs/CALCULADORA_AJUSTES_2026-12.md).
 
 ## Resultado atual
 
@@ -279,10 +285,13 @@ Portifolio/
 │   ├── js/operacoes.js                # Operações matemáticas
 │   ├── js/script.js                   # Estado e eventos da interface
 │   └── teste-calculadora.js           # Testes do projeto
-├── docs/                              # Relatórios da calculadora e registro da reestruturação
+├── docs/                              # Registros de dezembro de 2026 e relatórios da calculadora
 ├── LICENSE                            # Licença MIT do código
 └── README.md                          # Documentação
 ```
+
+As imagens de compartilhamento ficam em `img/og/`; `robots.txt` e
+`sitemap.xml` ficam na raiz.
 
 ## Como executar
 
@@ -320,13 +329,14 @@ automaticamente após as alterações.
 A versão 0.1 estabelece a base visual e funcional. As próximas evoluções podem
 incluir:
 
-- suporte ao teclado físico;
+- aplicar as correções de estado e de testes da calculadora descritas em
+  [`docs/CALCULADORA_AJUSTES_2026-12.md`](docs/CALCULADORA_AJUSTES_2026-12.md);
 - histórico de operações;
 - expressões com múltiplos operadores e precedência matemática;
 - testes automatizados mais amplos;
 - melhorias de acessibilidade nos controles;
-- novos projetos exibidos na página inicial;
-- publicação do portfólio em uma hospedagem web.
+- botão de tema próprio nas vitrines;
+- novos projetos exibidos na página inicial.
 
 ## Aprendizados
 
