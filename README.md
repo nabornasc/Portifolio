@@ -38,7 +38,7 @@ apresentados nele:
   22,5 para 13,4 ms), o desenho por frame cai de 9,43 para 0,44 ms mandando só
   a posição numa textura e fixando o AABB do MultiMesh, e a simulação fica
   3,38× mais rápida com 12 executores. O código é privado.
-- **Mods State of Decay 2** *(projeto 06)* — quinze mods publicados no
+- **Mods State of Decay 2** *(projeto 06)* — dezesseis mods publicados no
   [Nexus Mods](https://www.nexusmods.com/profile/nabornasc/mods), todos para a
   versão 38.2 e feitos a partir dos arquivos do próprio jogo:
   [Backpack Plus v3](https://www.nexusmods.com/stateofdecay2/mods/1823) (todas as
@@ -68,9 +68,11 @@ apresentados nele:
   [Bigger Hordes](https://www.nexusmods.com/stateofdecay2/mods/1850) (hordas
   maiores),
   [Light Plus](https://www.nexusmods.com/stateofdecay2/mods/1852) (lanterna e
-  faróis mais fortes) e
+  faróis mais fortes),
   [Creator Menu](https://www.nexusmods.com/stateofdecay2/mods/1853) (mod menu
-  por teclado, com aba de gravação). Feitos com UAssetGUI, JPEXS FFDec (P-code),
+  por teclado, com aba de gravação) e
+  [Weapon Ratings Plus](https://www.nexusmods.com/stateofdecay2/mods/1891) (nota
+  de 1 a 6 no ícone de cada arma). Feitos com UAssetGUI, JPEXS FFDec (P-code),
   repak, um kit de mod do Unreal 4.13 com C++ e testes automáticos no jogo em
   PowerShell com OCR. Tem também um
   [tópico no fórum do Nexus Mods](https://forums.nexusmods.com/topic/13550363-sod2-community-hub-mod-ideas-broken-mods-you-miss-and-your-own-mods/)

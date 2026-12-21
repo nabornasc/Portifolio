@@ -152,5 +152,13 @@ window.SOD2 = {
       capa: "https://staticdelivery.nexusmods.com/mods/2433/images/1853/1853-1796769999-813679572.png",
       numeros: { downloads: 49, views: 561, endorsements: 1, versao: "0.2.0" },
     },
+    {
+      id: 1891,
+      nome: "Weapon Ratings Plus",
+      categoria: "inventario",
+      resumo: "Nota de 1 a 6 no ícone de 384 armas, com cor por nota e fórmula aberta sobre os atributos do jogo base.",
+      capa: "https://staticdelivery.nexusmods.com/mods/2433/images/1891/1891-1797885340-809209919.png",
+      numeros: { downloads: 0, views: 0, endorsements: 0, versao: "1.0.0" },
+    },
   ],
 };
